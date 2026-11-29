@@ -43,6 +43,12 @@
 | 27 | `curl -sS -o NUL -w '%{http_code}\n' http://127.0.0.1:8000/up` | Après la fin inattendue du shell d'arrière-plan (`Shell.NotFoundError`), vérifie que le serveur Laravel répond toujours. | **200** : le serveur est toujours joignable. |
 | 28 | `docker compose exec php sh -c "ps aux \| grep '[a]rtisan serve' \|\| true"` | Tente de lister les processus `artisan serve` dans le conteneur. | `ps` n'est pas installé dans l'image PHP minimale ; diagnostic remplacé par la commande 29. |
 | 29 | `docker compose top php` | Liste les processus réellement actifs dans le conteneur `php`. | `php artisan serve --host=0.0.0.0 --port=8000` (PID 57948) et son serveur PHP intégré (PID 59050) sont toujours actifs. Le message d'erreur concernait uniquement le wrapper de shell, pas le serveur. |
+| 30 | `git status --short --branch` | Vérifie l'état de la branche avant l'indexation finale. | Branche `hssi`, fichiers racine modifiés et nombreux fichiers `backend/` non suivis. |
+| 31 | `git diff --cached --name-only \| Where-Object { $_ -match '(^\|/)\.env$' }` | Contrôle qu'aucun fichier `.env` n'est indexé. | Aucune sortie : aucun `.env` n'est présent dans l'index. |
+| 32 | `git add .; git status --short` | Indexe toutes les modifications Phase 1 puis affiche l'index. | 115 fichiers indexés (projet Laravel, Boost, traductions, tests et documentation). Avertissements Git sur la conversion LF → CRLF, sans impact. |
+| 33 | `git commit -m "feat: initialize Phase 1 Laravel 13 API" -m "Scaffold Laravel 13 in backend with Sanctum, api/v1 routing, JSON:API errors in French, CORS, rate limiters, tests, and Phase 1 command journal."` | Crée le commit de la Phase 1 sur `hssi`. | Commit `da5fad3` : 115 fichiers modifiés, 15 821 insertions, 7 suppressions. |
+| 34 | `git push origin hssi` | Publie le commit sur la branche distante `hssi`. | `51c2a5d..da5fad3  hssi -> hssi` : push réussi vers `https://github.com/ayoube-hssi/fullstack.git`. |
+| 35 | `git status --short --branch; git log -2 --oneline` | Vérification finale : arbre de travail propre et ordre des commits. | Branche `hssi` synchronisée avec `origin/hssi`, aucun fichier en attente ; `da5fad3` au-dessus de `51c2a5d`. |
 
 ---
 
