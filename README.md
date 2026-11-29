@@ -3,7 +3,7 @@
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
 **Stack cible :** Laravel 13 (API) · MySQL 8.4 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4.  
-**État :** Phase 0 — prérequis et environnement en place. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
+**État :** Phase 1 — environnement et API Laravel 13 initialisée (Sanctum, routes `api/v1`, erreurs JSON:API, locale française). Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
 
 ## Prérequis
 
@@ -20,13 +20,14 @@ docker compose up -d
 docker compose ps
 ```
 
-Une fois la Phase 1 terminée, le serveur de développement Laravel se lance avec :
+Le serveur de développement Laravel se lance avec :
 
 ```bash
 docker compose exec php php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-L'API répondra sur `http://localhost:8000` et Mailpit sur `http://localhost:8025`.
+L'API répondra sur `http://localhost:8000` (healthcheck `GET /up`, routes sous `/api/v1`) et Mailpit sur `http://localhost:8025`.  
+Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `docker compose exec php php artisan key:generate`.
 
 ## Commandes utiles
 
@@ -39,11 +40,16 @@ L'API répondra sur `http://localhost:8000` et Mailpit sur `http://localhost:802
 | `docker compose exec php composer -V` | Affiche la version de Composer dans le conteneur |
 | `docker compose exec node node -v` | Affiche la version de Node dans le conteneur frontend |
 | `docker compose exec mysql mysql --version` | Vérifie la version du serveur MySQL 8.4 |
+| `docker compose exec php php artisan route:list` | Liste les routes, y compris le préfixe `api/v1` |
+| `docker compose exec php php artisan test` | Lance les tests backend |
+| `docker compose exec php ./vendor/bin/pint --test` | Vérifie le formatage PHP |
 | `php -v` · `composer -V` · `node -v` · `git --version` | Vérifie les versions installées sur l'hôte |
-| `git check-ignore -v .env` | Confirme que le fichier `.env` n'est pas suivi par Git |
+| `git check-ignore -v .env backend/.env` | Confirme que les fichiers `.env` ne sont pas suivis par Git |
 
 ## Documentation
 
 - [`ROADMAP.md`](ROADMAP.md) — feuille de route complète
+- [`backend/README.md`](backend/README.md) — installation et commandes de l'API Laravel
 - [`docs/phase0-commands.md`](docs/phase0-commands.md) — journal des commandes exécutées en Phase 0
+- [`docs/phase1-commands.md`](docs/phase1-commands.md) — journal des commandes exécutées en Phase 1
 - `docs/architecture.md`, `docs/database.md`, `docs/api.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes

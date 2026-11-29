@@ -12,6 +12,7 @@ services:
       - ./backend:/var/www
     environment:
       APP_ENV: ${APP_ENV:-local}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       DB_CONNECTION: mysql
       DB_HOST: mysql
       DB_PORT: 3306

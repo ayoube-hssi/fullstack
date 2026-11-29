@@ -5,10 +5,22 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
-### Added
+### Added — Phase 1
+- Projet Laravel 13.11.0 dans `backend/` (framework 13.44.1), créé dans le conteneur PHP.
+- Sanctum 4.5.0 installé via `php artisan install:api`, trait `HasApiTokens` ajouté au modèle `User`.
+- Routes versionnées `routes/api/v1.php` montées avec le préfixe `api/v1`.
+- `config/cors.php` avec origine unique `FRONTEND_URL` et `supports_credentials => true`.
+- Messages français dans `lang/fr/` et locales par défaut `fr` / `fr_FR`.
+- Limiteurs `api` (60/min), `login` (5/min par e-mail + IP) et `registration` (10/heure par IP).
+- Contrôleur de base `jsonApiError()` et rendu JSON:API des erreurs courantes (401, 403, 404, 422).
+- Tests Phase 1 (`GET /up` → 200, route protégée sans `Accept` → 401 JSON).
+- `backend/README.md` et `docs/phase1-commands.md`.
+- Laravel Boost installé conformément à `backend/AGENTS.md`.
+
+### Added — Mise à niveau de la chaîne d'outils
 - Service Docker `node` (`node:26.13.1`) avec `./frontend` monté et port Vite 5173.
 
-### Changed
+### Changed — Mise à niveau de la chaîne d'outils
 - Node.js mis à niveau en v26.13.1 sur l'hôte (winget LTS) et dans Docker.
 - Image PHP Docker figée sur 8.5.13 (au lieu de 8.4) ; Dockerfile simplifié pour les extensions natives de PHP 8.5.
 - Image MySQL Docker figée sur 8.4 ; les versions PHP/Node/MySQL sont paramétrables via `.env.example`.
