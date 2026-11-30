@@ -319,6 +319,17 @@ docker compose exec -w /var/www php php artisan migrate:status
 
 **Résultat :** documentation à jour.
 
+### 19. Commandes Git
+
+| # | Commande | Description | Résultat |
+|---|---|---|---|
+| 19 | `git status --short; git diff --stat` | Vérifie les fichiers modifiés et non suivis avant indexation. | 7 fichiers modifiés et 20 créations (migrations, modèles, factories, tests, documentation). |
+| 20 | `git diff --check` | Détecte les erreurs d'espacement. | Seuls des espaces de fin de ligne Markdown (sauts de ligne volontaires) sont signalés dans `backend/README.md` ; les autres fichiers sont propres. |
+| 21 | `git add -A` | Indexe toutes les modifications de la Phase 2. | 20 fichiers ajoutés au prochain commit. |
+| 22 | `git commit -m "feat: complete Phase 2 database schema and seed data" -m "..."` | Crée le commit de la Phase 2 sur `hssi`. | Commit `f86e598` : 20 fichiers modifiés, 1 454 insertions, 19 suppressions. |
+| 23 | `git push origin hssi` | Publie le commit sur la branche distante `hssi`. | `6e816e5..f86e598  hssi -> hssi` : push réussi vers `https://github.com/ayoube-hssi/fullstack.git`. |
+| 24 | `git status --short --branch; git log -3 --oneline` | Vérification finale : arbre de travail propre et ordre des commits. | Branche `hssi` synchronisée avec `origin/hssi`, aucun fichier en attente ; `f86e598` au-dessus de `6e816e5`. |
+
 ---
 
 ## 2. Fichiers créés ou modifiés
