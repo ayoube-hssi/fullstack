@@ -3,7 +3,7 @@
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
 **Stack cible :** Laravel 13 (API) · MySQL 8.4 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4.  
-**État :** Phase 1 — environnement et API Laravel 13 initialisée (Sanctum, routes `api/v1`, erreurs JSON:API, locale française). Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
+**État :** Phase 2 — schéma relationnel complet (`users`, `categories`, `events`, `registrations`), migrations, contraintes d'intégrité et jeu de démonstration. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
 
 ## Prérequis
 
@@ -17,8 +17,10 @@ Plateforme de création d'événements, de gestion des places disponibles et de 
 ```bash
 cp .env.example .env
 docker compose up -d
-docker compose ps
+docker compose exec php php artisan migrate:fresh --seed
 ```
+
+> `migrate:fresh --seed` recrée le schéma et charge le jeu de démonstration. Ne l'utilisez pas sur une base contenant des données à conserver.
 
 Le serveur de développement Laravel se lance avec :
 
@@ -41,6 +43,8 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 | `docker compose exec node node -v` | Affiche la version de Node dans le conteneur frontend |
 | `docker compose exec mysql mysql --version` | Vérifie la version du serveur MySQL 8.4 |
 | `docker compose exec php php artisan route:list` | Liste les routes, y compris le préfixe `api/v1` |
+| `docker compose exec php php artisan migrate:fresh --seed` | Recrée le schéma et charge le jeu de démonstration |
+| `docker compose exec php php artisan migrate:status` | Affiche l'état des migrations |
 | `docker compose exec php php artisan test` | Lance les tests backend |
 | `docker compose exec php ./vendor/bin/pint --test` | Vérifie le formatage PHP |
 | `php -v` · `composer -V` · `node -v` · `git --version` | Vérifie les versions installées sur l'hôte |
@@ -50,6 +54,8 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 
 - [`ROADMAP.md`](ROADMAP.md) — feuille de route complète
 - [`backend/README.md`](backend/README.md) — installation et commandes de l'API Laravel
+- [`docs/database.md`](docs/database.md) — MCD, tables, index, contraintes et règles de concurrence
 - [`docs/phase0-commands.md`](docs/phase0-commands.md) — journal des commandes exécutées en Phase 0
 - [`docs/phase1-commands.md`](docs/phase1-commands.md) — journal des commandes exécutées en Phase 1
-- `docs/architecture.md`, `docs/database.md`, `docs/api.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes
+- [`docs/phase2-commands.md`](docs/phase2-commands.md) — journal des commandes exécutées en Phase 2
+- `docs/architecture.md`, `docs/api.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes

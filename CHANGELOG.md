@@ -5,6 +5,18 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Fixed — Phase 2
+- Isolation des tests : `phpunit.xml` force `DB_CONNECTION=sqlite` et `tests/TestCase.php` écrit les variables `DB_*` dans `$_ENV` / `$_SERVER` avant le démarrage de l'application. `php artisan test` ne touche plus la base MySQL de développement.
+
+### Added — Phase 2
+- Migrations `categories`, extension `users` (`phone`, `statut`), `events` et `registrations`.
+- Modèles Eloquent `Category`, `Event` (soft deletes) et `Registration`, avec relations et casts de dates.
+- Factories `CategoryFactory`, `EventFactory` (états `published`, `cancelled`, `completed`, `past`, `full`) et `RegistrationFactory` (états `cancelled`, `waitlisted`).
+- Index composites, contrainte `UNIQUE(event_id, user_id)` et clés étrangères avec les règles `RESTRICT`, `SET NULL` et `CASCADE`.
+- Seeder de démonstration : 34 utilisateurs, 5 catégories, 20 événements (10 publiés dont 4 complets, 3 brouillons, 3 annulés, 4 terminés) et 148 inscriptions.
+- `docs/database.md` (MCD Mermaid, tables, index, règles de concurrence, jeu de données) et `docs/phase2-commands.md`.
+- Tests `SchemaAndSeedTest` : couverture des statuts, cohérence de `reserved_count`, unicité d'inscription et intégrité de la clé étrangère organisateur.
+
 ### Added — Phase 1
 - Projet Laravel 13.11.0 dans `backend/` (framework 13.44.1), créé dans le conteneur PHP.
 - Sanctum 4.5.0 installé via `php artisan install:api`, trait `HasApiTokens` ajouté au modèle `User`.

@@ -4,7 +4,7 @@ API REST versionnée `api/v1` pour la gestion des événements et des inscriptio
 
 ## État
 
-Phase 1 terminée : squelette Laravel 13, Sanctum installé, erreurs API en JSON:API, locale française, limiteurs de débit et tests de base.
+Phase 2 terminée : schéma relationnel complet (`users` étendue, `categories`, `events`, `registrations`), clés étrangères, index, jeu de données de démonstration et tests de schéma. La Phase 1 reste acquise (Sanctum, routes `api/v1`, erreurs JSON:API, locale française).
 
 ## Versions
 
@@ -19,11 +19,12 @@ Depuis la racine du dépôt :
 
 ```bash
 docker compose up -d
-docker compose exec php php artisan migrate --force
+docker compose exec php php artisan migrate:fresh --seed
 docker compose exec php php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-L'API répond sur `http://localhost:8000` et le healthcheck sur `GET /up`.
+L'API répond sur `http://localhost:8000` et le healthcheck sur `GET /up`.  
+`migrate:fresh --seed` recrée toutes les tables et charge le jeu de démonstration (34 utilisateurs, 5 catégories, 20 événements, 148 inscriptions).
 
 ## Variables d'environnement
 
@@ -39,7 +40,7 @@ Variables principales :
 | Variable | Valeur Docker par défaut | Rôle |
 |---|---|---|
 | `APP_URL` | `http://localhost:8000` | URL de l'API |
-| `FRONTEND_URL` | `http://localhost:5173` | Origine autorisée par CORS ( Sanctum SPA ) |
+| `FRONTEND_URL` | `http://localhost:5173` | Origine autorisée par CORS (Sanctum SPA) |
 | `APP_LOCALE` | `fr` | Langue des messages |
 | `APP_FAKER_LOCALE` | `fr_FR` | Jeux de données de démonstration |
 | `DB_CONNECTION` | `mysql` | Pilote de base de données |
@@ -55,8 +56,33 @@ Variables principales :
 | `docker compose exec php php artisan route:list` | Liste toutes les routes, y compris le préfixe `api/v1` |
 | `docker compose exec php php artisan test` | Lance la suite de tests |
 | `docker compose exec php ./vendor/bin/pint --test` | Vérifie le formatage du code |
-| `docker compose exec php php artisan migrate:fresh` | Recrée le schéma depuis les migrations |
+| `docker compose exec php php artisan migrate:fresh --seed` | Recrée le schéma et charge le jeu de démonstration |
+| `docker compose exec php php artisan db:seed` | Recharge uniquement les données de démonstration |
+| `docker compose exec php php artisan migrate:status` | Affiche l'état des migrations |
 | `docker compose exec php php artisan tinker` | Console interactive Laravel |
+
+## Base de données (Phase 2)
+
+Migrations, dans l'ordre :
+
+1. `0001_01_01_000000_create_users_table` — table Laravel de base.
+2. `2026_11_30_185210_add_fields_to_users_table` — `phone` et `statut`.
+3. `2026_11_30_185218_create_categories_table` — catégories (`nom` et `slug` uniques).
+4. `2026_11_30_185227_create_events_table` — événements, soft deletes, index et FK.
+5. `2026_11_30_185235_create_registrations_table` — inscriptions, unicité `(event_id, user_id)` et FK.
+
+Le détail du MCD, des index et des règles de concurrence est dans [`docs/database.md`](../docs/database.md).
+
+### Modèles et factories
+
+- `app/Models/Category.php`, `Event.php`, `Registration.php` — relations Eloquent et casts de dates.
+- `app/Models/User.php` — relations `organizedEvents()` et `registrations()`, champs `phone` / `statut`.
+- `database/factories/CategoryFactory.php`, `EventFactory.php`, `RegistrationFactory.php` — états `Event` : `published`, `cancelled`, `completed`, `past`, `full` ; états `Registration` : `cancelled`, `waitlisted`.
+
+### Seeder de démonstration
+
+`DatabaseSeeder` crée 1 admin, 3 organisateurs, 30 participants, 5 catégories, 20 événements (publiés, complets, brouillons, annulés, passés) et 148 inscriptions.  
+Compte admin : `admin@evenements.test` / `password`. Les rôles seront attribués en Phase 4.
 
 ## Structure Phase 1
 
@@ -75,4 +101,8 @@ Variables principales :
 docker compose exec php php artisan test
 ```
 
-Résultat attendu en Phase 1 : `4 passed (8 assertions)`.
+Résultat attendu en Phase 2 : `8 passed (82 assertions)`, dont :
+
+- `tests/Feature/Database/SchemaAndSeedTest.php` : couverture des statuts, cohérence de `reserved_count`, unicité d'inscription et clé étrangère organisateur.
+
+Les tests utilisent SQLite en mémoire (`tests/TestCase.php` force `DB_CONNECTION=sqlite` avant le démarrage de l'application) : `php artisan test` ne modifie jamais la base MySQL de développement.
