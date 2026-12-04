@@ -159,6 +159,8 @@ class DatabaseSeeder extends Seeder
             ];
         });
 
+        $this->call(RoleAndPermissionSeeder::class);
+
         $this->command?->info(sprintf(
             'Jeu de données créé : %d utilisateurs, %d catégories, %d événements, %d inscriptions (admin : %s).',
             $stats['users'],

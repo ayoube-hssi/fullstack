@@ -13,7 +13,7 @@ class ApiBootstrapTest extends TestCase
 
     public function test_protected_api_route_returns_json_401_without_accept_header(): void
     {
-        $this->get('/api/v1/user')
+        $this->get('/api/v1/me')
             ->assertStatus(401)
             ->assertHeader('Content-Type', 'application/vnd.api+json')
             ->assertJsonPath('errors.0.status', '401')

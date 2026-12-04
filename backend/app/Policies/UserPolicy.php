@@ -8,6 +8,6 @@ class UserPolicy
 {
     public function manage(User $user): bool
     {
-        return false;
+        return $user->can('users.manage');
     }
 }

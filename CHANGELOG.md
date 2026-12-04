@@ -5,6 +5,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Added — Phase 4
+- Laravel Fortify (authentification headless sous `api/v1`) et Spatie Laravel Permission (rôles `admin`, `organisateur`, `participant` et permissions fines).
+- Inscription avec politique de mot de passe renforcée et rôle `participant` par défaut ; vérification e-mail obligatoire.
+- Middlewares `role`, `two-factor` et `ThrottlePasswordReset` ; limiteurs 5/minute sur `/login` et `/forgot-password`.
+- Routes `GET /me`, `PATCH /me`, `PUT /me/password`, `GET /admin/users` et `PATCH /admin/users/{user}/role`.
+- Policies reliées aux permissions Spatie avec vérification de propriété ; aucun contournement admin.
+- Tests feature d'inscription, vérification, connexion, déconnexion, réinitialisation, throttles, 2FA et accès administrateur.
+- `docs/phase4-commands.md`.
+
 ### Fixed — Phase 2
 - Isolation des tests : `phpunit.xml` force `DB_CONNECTION=sqlite` et `tests/TestCase.php` écrit les variables `DB_*` dans `$_ENV` / `$_SERVER` avant le démarrage de l'application. `php artisan test` ne touche plus la base MySQL de développement.
 

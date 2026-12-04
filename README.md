@@ -3,7 +3,7 @@
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
 **Stack cible :** Laravel 13 (API) · MySQL 8.4 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4.  
-**État :** Phase 2 — schéma relationnel complet (`users`, `categories`, `events`, `registrations`), migrations, contraintes d'intégrité et jeu de démonstration. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
+**État :** Phase 4 — authentification Fortify + Sanctum, rôles et permissions Spatie, routes `/me` et administration protégées. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
 
 ## Prérequis
 
@@ -58,4 +58,6 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 - [`docs/phase0-commands.md`](docs/phase0-commands.md) — journal des commandes exécutées en Phase 0
 - [`docs/phase1-commands.md`](docs/phase1-commands.md) — journal des commandes exécutées en Phase 1
 - [`docs/phase2-commands.md`](docs/phase2-commands.md) — journal des commandes exécutées en Phase 2
+- [`docs/phase3-commands.md`](docs/phase3-commands.md) — journal des commandes exécutées en Phase 3
+- [`docs/phase4-commands.md`](docs/phase4-commands.md) — journal des commandes exécutées en Phase 4
 - `docs/architecture.md`, `docs/api.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes

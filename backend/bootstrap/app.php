@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsureTwoFactorIsConfirmed;
+use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -9,6 +11,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -28,6 +31,12 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // API guests must receive a 401 JSON response, never a redirect to /login.
         $middleware->redirectGuestsTo(null);
+
+        // Role based access control for the administration routes (ROADMAP Phase 4).
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+            'two-factor' => EnsureTwoFactorIsConfirmed::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // All API errors are JSON, even when the client omits Accept: application/json.
@@ -53,11 +62,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 : null;
         });
 
-        $exceptions->render(function (AuthorizationException $e, Request $request) use ($jsonApiError) {
+        $forbidden = function (Request $request) use ($jsonApiError): ?JsonResponse {
             return $request->is('api/*')
                 ? $jsonApiError("Vous n'avez pas accès à cette ressource.", 403, 'Accès refusé.')
                 : null;
-        });
+        };
+
+        // AuthorizationException is turned into AccessDeniedHttpException by the
+        // framework before render callbacks run, so both types must be handled.
+        $exceptions->render(fn (AuthorizationException $e, Request $request) => $forbidden($request));
+        $exceptions->render(fn (AccessDeniedHttpException $e, Request $request) => $forbidden($request));
 
         $notFound = function (Request $request) use ($jsonApiError): ?JsonResponse {
             return $request->is('api/*')

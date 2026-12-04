@@ -9,11 +9,21 @@ class RegistrationPolicy
 {
     public function view(User $user, Registration $registration): bool
     {
-        return false;
+        if ($user->id === $registration->user_id || $user->hasRole('admin')) {
+            return true;
+        }
+
+        return $user->can('registrations.read')
+            && $registration->event?->organizer_id === $user->id;
     }
 
     public function cancel(User $user, Registration $registration): bool
     {
-        return false;
+        if ($user->id === $registration->user_id || $user->hasRole('admin')) {
+            return true;
+        }
+
+        return $user->can('registrations.manage')
+            && $registration->event?->organizer_id === $user->id;
     }
 }

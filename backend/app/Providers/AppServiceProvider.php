@@ -38,8 +38,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->id ?: $request->ip()));
 
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
-            ->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
+        // The "login" limiter (5/min per email + IP) is registered by
+        // FortifyServiceProvider because Fortify reads it from config/fortify.php.
 
         RateLimiter::for('registration', fn (Request $request) => Limit::perHour(10)
             ->by($request->ip()));
