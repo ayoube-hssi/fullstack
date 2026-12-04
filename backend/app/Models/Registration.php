@@ -2,12 +2,26 @@
 
 namespace App\Models;
 
+use App\Enums\RegistrationStatus;
 use Database\Factories\RegistrationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $event_id
+ * @property int $user_id
+ * @property RegistrationStatus $status
+ * @property Carbon $registered_at
+ * @property Carbon|null $cancelled_at
+ * @property string|null $cancellation_reason
+ * @property Carbon|null $checked_in_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 #[Fillable([
     'event_id',
     'user_id',
@@ -33,6 +47,7 @@ class Registration extends Model
             'registered_at' => 'datetime',
             'cancelled_at' => 'datetime',
             'checked_in_at' => 'datetime',
+            'status' => RegistrationStatus::class,
         ];
     }
 

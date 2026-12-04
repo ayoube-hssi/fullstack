@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Contracts\CapacityStrategyInterface;
+use App\Contracts\EventRepositoryInterface;
+use App\Repositories\EloquentEventRepository;
+use App\Support\FixedCapacityStrategy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -14,7 +18,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(EventRepositoryInterface::class, EloquentEventRepository::class);
+        $this->app->bind(CapacityStrategyInterface::class, FixedCapacityStrategy::class);
     }
 
     /**
