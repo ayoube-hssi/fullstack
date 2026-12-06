@@ -5,6 +5,8 @@ namespace App\Http\Resources\Api\V1;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 /**
  * @mixin Event
@@ -38,27 +40,32 @@ class EventResource extends JsonResource
             ];
         }
 
+        $attributes = [
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'description' => $this->description,
+            'starts_at' => $this->starts_at->toAtomString(),
+            'ends_at' => $this->ends_at->toAtomString(),
+            'registration_deadline' => $this->registration_deadline->toAtomString(),
+            'location' => $this->location,
+            'capacity' => $this->capacity,
+            'reserved_count' => $this->reserved_count,
+            'remaining_places' => max(0, (int) $this->capacity - (int) $this->reserved_count),
+            'status' => $status->value,
+            'status_label' => $status->label(),
+            'cover_path' => $this->cover_path,
+            'cover_url' => $this->coverUrl(),
+            'created_at' => $this->created_at?->toAtomString(),
+            'updated_at' => $this->updated_at?->toAtomString(),
+            'deleted_at' => $this->deleted_at?->toAtomString(),
+        ];
+
+        $attributes = $this->applySparseFieldset($request, $attributes);
+
         return [
             'type' => 'events',
             'id' => (string) $this->id,
-            'attributes' => [
-                'slug' => $this->slug,
-                'title' => $this->title,
-                'description' => $this->description,
-                'starts_at' => $this->starts_at->toAtomString(),
-                'ends_at' => $this->ends_at->toAtomString(),
-                'registration_deadline' => $this->registration_deadline->toAtomString(),
-                'location' => $this->location,
-                'capacity' => $this->capacity,
-                'reserved_count' => $this->reserved_count,
-                'remaining_places' => max(0, (int) $this->capacity - (int) $this->reserved_count),
-                'status' => $status->value,
-                'status_label' => $status->label(),
-                'cover_path' => $this->cover_path,
-                'created_at' => $this->created_at?->toAtomString(),
-                'updated_at' => $this->updated_at?->toAtomString(),
-                'deleted_at' => $this->deleted_at?->toAtomString(),
-            ],
+            'attributes' => $attributes,
             'relationships' => $relationships === [] ? new \stdClass : $relationships,
         ];
     }
@@ -87,5 +94,47 @@ class EventResource extends JsonResource
         }
 
         return $included === [] ? [] : ['included' => $included];
+    }
+
+    /**
+     * Build a short-lived signed URL for the private cover file.
+     */
+    private function coverUrl(): ?string
+    {
+        if ($this->cover_path === null) {
+            return null;
+        }
+
+        try {
+            return Storage::disk('private')->temporaryUrl(
+                $this->cover_path,
+                now()->addMinutes(30),
+            );
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * Apply the JSON:API sparse fieldset "fields[events]" parameter.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
+    private function applySparseFieldset(Request $request, array $attributes): array
+    {
+        $fields = $request->query('fields');
+
+        if (! is_array($fields) || ! isset($fields['events']) || ! is_string($fields['events'])) {
+            return $attributes;
+        }
+
+        $requested = array_values(array_filter(array_map(trim(...), explode(',', $fields['events']))));
+
+        if ($requested === []) {
+            return $attributes;
+        }
+
+        return array_intersect_key($attributes, array_flip($requested));
     }
 }

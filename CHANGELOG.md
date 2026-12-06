@@ -5,6 +5,14 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Added — Phase 5
+- API événements JSON:API : liste publique paginée/filtrée, fiche par slug, création, mise à jour brouillon, publication, annulation et suppression logique.
+- `EventController`, Form Requests (`Store/Update/PublishEventRequest`), `EventResource`/`EventCollection`, filtres `EventFilterData` et `EloquentEventRepository` avec eager loading conditionnel.
+- Upload de couverture sur disque privé (`private`) avec URL signée temporaire.
+- Middleware `EnsureEmailIsVerified` (403 JSON) pour les actions de gestion d'événements.
+- Tests feature Phase 5 (CRUD, filtres, pagination, includes, sparse fieldset, autorisations, 409, slug, couverture).
+- `docs/api.md` et `docs/phase5-commands.md`.
+
 ### Added — Phase 4
 - Laravel Fortify (authentification headless sous `api/v1`) et Spatie Laravel Permission (rôles `admin`, `organisateur`, `participant` et permissions fines).
 - Inscription avec politique de mot de passe renforcée et rôle `participant` par défaut ; vérification e-mail obligatoire.

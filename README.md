@@ -1,9 +1,9 @@
-# Gestion des événements et inscriptions
+﻿# Gestion des événements et inscriptions
 
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
 **Stack cible :** Laravel 13 (API) · MySQL 8.4 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4.  
-**État :** Phase 4 — authentification Fortify + Sanctum, rôles et permissions Spatie, routes `/me` et administration protégées. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
+**État :** Phase 5 — API événements (CRUD, publication/annulation, filtres, pagination JSON:API, couverture privée). Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
 
 ## Prérequis
 
@@ -55,9 +55,11 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 - [`ROADMAP.md`](ROADMAP.md) — feuille de route complète
 - [`backend/README.md`](backend/README.md) — installation et commandes de l'API Laravel
 - [`docs/database.md`](docs/database.md) — MCD, tables, index, contraintes et règles de concurrence
+- [`docs/api.md`](docs/api.md) — contrat API v1 (conventions JSON:API, événements, administration)
 - [`docs/phase0-commands.md`](docs/phase0-commands.md) — journal des commandes exécutées en Phase 0
 - [`docs/phase1-commands.md`](docs/phase1-commands.md) — journal des commandes exécutées en Phase 1
 - [`docs/phase2-commands.md`](docs/phase2-commands.md) — journal des commandes exécutées en Phase 2
 - [`docs/phase3-commands.md`](docs/phase3-commands.md) — journal des commandes exécutées en Phase 3
 - [`docs/phase4-commands.md`](docs/phase4-commands.md) — journal des commandes exécutées en Phase 4
-- `docs/architecture.md`, `docs/api.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes
+- [`docs/phase5-commands.md`](docs/phase5-commands.md) — journal des commandes exécutées en Phase 5
+- `docs/architecture.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes

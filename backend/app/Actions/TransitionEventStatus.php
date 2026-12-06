@@ -19,7 +19,7 @@ class TransitionEventStatus
                     $current->label(),
                     $target->label(),
                 ),
-            ]);
+            ])->status(409);
         }
 
         $event->status = $target;

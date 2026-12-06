@@ -24,7 +24,13 @@ class EventPolicy
 
     public function update(User $user, Event $event): bool
     {
-        return $user->can('events.update') && $this->ownsEvent($user, $event);
+        if (! $user->can('events.update') || ! $this->ownsEvent($user, $event)) {
+            return false;
+        }
+
+        // R8: an event that already took place is frozen for its organizer.
+        // Administrators keep an explicit maintenance right.
+        return ! $event->ends_at->isPast() || $user->hasRole('admin');
     }
 
     public function delete(User $user, Event $event): bool

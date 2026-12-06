@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\EnsureTwoFactorIsConfirmed;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
             'two-factor' => EnsureTwoFactorIsConfirmed::class,
+            'verified' => EnsureEmailIsVerified::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -87,12 +89,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
+            $status = $e->status;
+            $title = $status === 409 ? 'Conflit métier.' : 'Données invalides.';
+
             $errors = [];
             foreach ($e->errors() as $field => $messages) {
                 foreach ($messages as $message) {
                     $errors[] = [
-                        'status' => '422',
-                        'title' => 'Données invalides.',
+                        'status' => (string) $status,
+                        'title' => $title,
                         'detail' => $message,
                         'source' => ['pointer' => '/data/attributes/'.$field],
                     ];
@@ -101,7 +106,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return response()->json(
                 ['errors' => $errors],
-                422,
+                $status,
                 ['Content-Type' => 'application/vnd.api+json'],
             );
         });
