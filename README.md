@@ -1,9 +1,9 @@
-﻿# Gestion des événements et inscriptions
+# Gestion des événements et inscriptions
 
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
 **Stack cible :** Laravel 13 (API) · MySQL 8.4 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4.  
-**État :** Phase 5 — API événements (CRUD, publication/annulation, filtres, pagination JSON:API, couverture privée). Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
+**État :** Phase 6 — inscriptions (transaction + verrouillage anti-surréservation), export CSV et réconciliation de capacité. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
 
 ## Prérequis
 
@@ -61,5 +61,7 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 - [`docs/phase2-commands.md`](docs/phase2-commands.md) — journal des commandes exécutées en Phase 2
 - [`docs/phase3-commands.md`](docs/phase3-commands.md) — journal des commandes exécutées en Phase 3
 - [`docs/phase4-commands.md`](docs/phase4-commands.md) — journal des commandes exécutées en Phase 4
-- [`docs/phase5-commands.md`](docs/phase5-commands.md) — journal des commandes exécutées en Phase 5
+- [docs/phase5-commands.md](docs/phase5-commands.md) — journal des commandes exécutées en Phase 5
+- [docs/phase6-commands.md](docs/phase6-commands.md) — journal des commandes exécutées en Phase 6
 - `docs/architecture.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes
+

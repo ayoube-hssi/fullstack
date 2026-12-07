@@ -10,7 +10,6 @@ use App\Enums\RegistrationStatus;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
-use App\Support\FixedCapacityStrategy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
@@ -29,7 +28,7 @@ class RegistrationActionsTest extends TestCase
         ]);
         $user = User::factory()->create();
 
-        $registration = (new RegisterParticipant(new FixedCapacityStrategy))($event, $user);
+        $registration = (new RegisterParticipant)($event, $user);
 
         $this->assertSame(RegistrationStatus::Confirmed, $registration->status);
         $this->assertSame(1, $event->fresh()->reserved_count);
@@ -52,7 +51,7 @@ class RegistrationActionsTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        (new RegisterParticipant(new FixedCapacityStrategy))($event, $user);
+        (new RegisterParticipant)($event, $user);
     }
 
     public function test_register_participant_reactivates_cancelled_registration(): void
@@ -71,7 +70,7 @@ class RegistrationActionsTest extends TestCase
             'cancelled_at' => now()->subDay(),
         ]);
 
-        $registration = (new RegisterParticipant(new FixedCapacityStrategy))($event, $user);
+        $registration = (new RegisterParticipant)($event, $user);
 
         $this->assertSame($existing->id, $registration->id);
         $this->assertSame(RegistrationStatus::Confirmed, $registration->status);
@@ -88,10 +87,16 @@ class RegistrationActionsTest extends TestCase
             'registration_deadline' => now()->addDays(5),
         ]);
         $user = User::factory()->create();
+        $other = User::factory()->create();
+        Registration::factory()->create([
+            'event_id' => $event->id,
+            'user_id' => $other->id,
+            'status' => RegistrationStatus::Confirmed->value,
+        ]);
 
         $this->expectException(ValidationException::class);
 
-        (new RegisterParticipant(new FixedCapacityStrategy))($event, $user);
+        (new RegisterParticipant)($event, $user);
     }
 
     public function test_cancel_registration_sets_status_and_decrements_reserved_count(): void
@@ -107,7 +112,7 @@ class RegistrationActionsTest extends TestCase
             'status' => RegistrationStatus::Confirmed->value,
         ]);
 
-        $cancelled = (new CancelRegistration)($registration, 'Empêchement');
+        $cancelled = (new CancelRegistration)($registration, null, 'Empêchement');
 
         $this->assertSame(RegistrationStatus::Cancelled, $cancelled->status);
         $this->assertSame('Empêchement', $cancelled->cancellation_reason);

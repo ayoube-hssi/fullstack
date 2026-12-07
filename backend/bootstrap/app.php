@@ -76,9 +76,19 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(fn (AccessDeniedHttpException $e, Request $request) => $forbidden($request));
 
         $notFound = function (Request $request) use ($jsonApiError): ?JsonResponse {
-            return $request->is('api/*')
-                ? $jsonApiError('Événement introuvable.', 404, 'Ressource introuvable.')
-                : null;
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            $path = (string) $request->path();
+
+            $detail = match (true) {
+                str_contains($path, 'registrations') => 'Inscription introuvable.',
+                str_contains($path, 'events') => 'Événement introuvable.',
+                default => 'Ressource introuvable.',
+            };
+
+            return $jsonApiError($detail, 404, 'Ressource introuvable.');
         };
 
         $exceptions->render(fn (ModelNotFoundException $e, Request $request) => $notFound($request));

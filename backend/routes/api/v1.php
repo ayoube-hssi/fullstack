@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AdminUserController;
 use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\RegistrationController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordController;
 use Laravel\Fortify\Http\Controllers\ProfileInformationController;
@@ -37,6 +38,12 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function (): void {
     Route::delete('/events/{event}', [EventController::class, 'destroy']);
     Route::post('/events/{event}/publish', [EventController::class, 'publish']);
     Route::post('/events/{event}/cancel', [EventController::class, 'cancel']);
+
+    Route::post('/events/{event}/registrations', [RegistrationController::class, 'store']);
+    Route::get('/events/{event}/registrations', [RegistrationController::class, 'index']);
+    Route::get('/events/{event}/registrations/export', [RegistrationController::class, 'export']);
+    Route::get('/me/registrations', [RegistrationController::class, 'mine']);
+    Route::delete('/registrations/{registration}', [RegistrationController::class, 'destroy']);
 });
 
 /*

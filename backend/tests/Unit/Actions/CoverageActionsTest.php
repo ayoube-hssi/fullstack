@@ -11,7 +11,6 @@ use App\Enums\RegistrationStatus;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
-use App\Support\FixedCapacityStrategy;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
@@ -61,7 +60,7 @@ class CoverageActionsTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        (new RegisterParticipant(new FixedCapacityStrategy))($event, $user);
+        (new RegisterParticipant)($event, $user);
     }
 
     public function test_register_participant_rejects_passed_deadline(): void
@@ -76,7 +75,7 @@ class CoverageActionsTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        (new RegisterParticipant(new FixedCapacityStrategy))($event, $user);
+        (new RegisterParticipant)($event, $user);
     }
 
     public function test_update_event_keeps_slug_when_title_unchanged(): void

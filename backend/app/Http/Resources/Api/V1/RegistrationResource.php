@@ -38,19 +38,23 @@ class RegistrationResource extends JsonResource
             ];
         }
 
+        $attributes = [
+            'status' => $status->value,
+            'status_label' => $status->label(),
+            'registered_at' => $this->registered_at->toAtomString(),
+            'cancelled_at' => $this->cancelled_at?->toAtomString(),
+            'cancellation_reason' => $this->cancellation_reason,
+            'checked_in_at' => $this->checked_in_at?->toAtomString(),
+            'created_at' => $this->created_at?->toAtomString(),
+            'updated_at' => $this->updated_at?->toAtomString(),
+        ];
+
+        $attributes = $this->applySparseFieldset($request, $attributes);
+
         return [
             'type' => 'registrations',
             'id' => (string) $this->id,
-            'attributes' => [
-                'status' => $status->value,
-                'status_label' => $status->label(),
-                'registered_at' => $this->registered_at->toAtomString(),
-                'cancelled_at' => $this->cancelled_at?->toAtomString(),
-                'cancellation_reason' => $this->cancellation_reason,
-                'checked_in_at' => $this->checked_in_at?->toAtomString(),
-                'created_at' => $this->created_at?->toAtomString(),
-                'updated_at' => $this->updated_at?->toAtomString(),
-            ],
+            'attributes' => $attributes,
             'relationships' => $relationships === [] ? new \stdClass : $relationships,
         ];
     }
@@ -71,5 +75,28 @@ class RegistrationResource extends JsonResource
         }
 
         return $included === [] ? [] : ['included' => $included];
+    }
+
+    /**
+     * Apply the JSON:API sparse fieldset "fields[registrations]" parameter.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
+    private function applySparseFieldset(Request $request, array $attributes): array
+    {
+        $fields = $request->query('fields');
+
+        if (! is_array($fields) || ! isset($fields['registrations']) || ! is_string($fields['registrations'])) {
+            return $attributes;
+        }
+
+        $requested = array_values(array_filter(array_map(trim(...), explode(',', $fields['registrations']))));
+
+        if ($requested === []) {
+            return $attributes;
+        }
+
+        return array_intersect_key($attributes, array_flip($requested));
     }
 }

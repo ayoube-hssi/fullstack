@@ -5,6 +5,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Added — Phase 6
+- API inscriptions: inscription à un événement publié, annulation, listing organisateur filtré/paginé, mes inscriptions et export CSV streamé.
+- Verrouillage transactionnel (lockForUpdate) + contrôle de capacité atomique pour empêcher la surréservation (réinscription supportée).
+- Réconciliation de capacité (eserved_count) via job/commande planifiée quotidiennement.
+- Tests feature (inscriptions + export CSV + règles métier) et test de concurrence capacité=1 (20 runs).
+- docs/phase6-commands.md.
+
 ### Added — Phase 5
 - API événements JSON:API : liste publique paginée/filtrée, fiche par slug, création, mise à jour brouillon, publication, annulation et suppression logique.
 - `EventController`, Form Requests (`Store/Update/PublishEventRequest`), `EventResource`/`EventCollection`, filtres `EventFilterData` et `EloquentEventRepository` avec eager loading conditionnel.
@@ -67,3 +74,4 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `.env.example` avec les variables d'application, de base de données, Redis, mail et Sanctum.
 - `.gitignore` couvrant `.env`, `vendor/`, `node_modules/`, `storage/logs/*`, `.phpunit.cache` et `playwright-report/`.
 - `README.md` minimal et journal des commandes dans `docs/phase0-commands.md`.
+
