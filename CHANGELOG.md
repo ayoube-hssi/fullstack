@@ -1,18 +1,25 @@
 # Changelog
 
-Toutes les modifications notables de ce projet sont documentées dans ce fichier.  
+Toutes les modifications notables de ce projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
-### Added — Phase 6
+### Added - Phase 7
+- Notifications asynchrones inscription/annulation : événements domaine (`RegistrationConfirmed`/`RegistrationCancelled`), listeners et job `SendRegistrationMail` (queue `mail`, `afterCommit()`, retries/backoff).
+- Notifications mail en français (titre + date formatée fr) pour confirmation et annulation d'inscription.
+- Rappel J-1 : `SendEventReminder` + commande `events:send-reminders` planifiée quotidiennement à 09:00 (`withoutOverlapping()`), ciblant les participants confirmés des événements publiés.
+- Intégration Resend prête (`resend/resend-php`, config `MAIL_MAILER=resend` + `RESEND_API_KEY`, Mailpit conservé en local) et templates mail/notifications FR publiés.
+- Tests feature Phase 7 (dispatch after-commit, pas d'envoi si transaction échoue, contenu FR, rappel J-1) et `docs/phase7-commands.md`.
+
+### Added - Phase 6
 - API inscriptions: inscription à un événement publié, annulation, listing organisateur filtré/paginé, mes inscriptions et export CSV streamé.
 - Verrouillage transactionnel (lockForUpdate) + contrôle de capacité atomique pour empêcher la surréservation (réinscription supportée).
-- Réconciliation de capacité (eserved_count) via job/commande planifiée quotidiennement.
+- Réconciliation de capacité (`reserved_count`) via job/commande planifiée quotidiennement.
 - Tests feature (inscriptions + export CSV + règles métier) et test de concurrence capacité=1 (20 runs).
-- docs/phase6-commands.md.
+- `docs/phase6-commands.md`.
 
-### Added — Phase 5
+### Added - Phase 5
 - API événements JSON:API : liste publique paginée/filtrée, fiche par slug, création, mise à jour brouillon, publication, annulation et suppression logique.
 - `EventController`, Form Requests (`Store/Update/PublishEventRequest`), `EventResource`/`EventCollection`, filtres `EventFilterData` et `EloquentEventRepository` avec eager loading conditionnel.
 - Upload de couverture sur disque privé (`private`) avec URL signée temporaire.
@@ -20,7 +27,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - Tests feature Phase 5 (CRUD, filtres, pagination, includes, sparse fieldset, autorisations, 409, slug, couverture).
 - `docs/api.md` et `docs/phase5-commands.md`.
 
-### Added — Phase 4
+### Added - Phase 4
 - Laravel Fortify (authentification headless sous `api/v1`) et Spatie Laravel Permission (rôles `admin`, `organisateur`, `participant` et permissions fines).
 - Inscription avec politique de mot de passe renforcée et rôle `participant` par défaut ; vérification e-mail obligatoire.
 - Middlewares `role`, `two-factor` et `ThrottlePasswordReset` ; limiteurs 5/minute sur `/login` et `/forgot-password`.
@@ -29,10 +36,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - Tests feature d'inscription, vérification, connexion, déconnexion, réinitialisation, throttles, 2FA et accès administrateur.
 - `docs/phase4-commands.md`.
 
-### Fixed — Phase 2
+### Fixed - Phase 2
 - Isolation des tests : `phpunit.xml` force `DB_CONNECTION=sqlite` et `tests/TestCase.php` écrit les variables `DB_*` dans `$_ENV` / `$_SERVER` avant le démarrage de l'application. `php artisan test` ne touche plus la base MySQL de développement.
 
-### Added — Phase 2
+### Added - Phase 2
 - Migrations `categories`, extension `users` (`phone`, `statut`), `events` et `registrations`.
 - Modèles Eloquent `Category`, `Event` (soft deletes) et `Registration`, avec relations et casts de dates.
 - Factories `CategoryFactory`, `EventFactory` (états `published`, `cancelled`, `completed`, `past`, `full`) et `RegistrationFactory` (états `cancelled`, `waitlisted`).
@@ -41,7 +48,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `docs/database.md` (MCD Mermaid, tables, index, règles de concurrence, jeu de données) et `docs/phase2-commands.md`.
 - Tests `SchemaAndSeedTest` : couverture des statuts, cohérence de `reserved_count`, unicité d'inscription et intégrité de la clé étrangère organisateur.
 
-### Added — Phase 1
+### Added - Phase 1
 - Projet Laravel 13.11.0 dans `backend/` (framework 13.44.1), créé dans le conteneur PHP.
 - Sanctum 4.5.0 installé via `php artisan install:api`, trait `HasApiTokens` ajouté au modèle `User`.
 - Routes versionnées `routes/api/v1.php` montées avec le préfixe `api/v1`.
@@ -53,10 +60,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `backend/README.md` et `docs/phase1-commands.md`.
 - Laravel Boost installé conformément à `backend/AGENTS.md`.
 
-### Added — Mise à niveau de la chaîne d'outils
+### Added - Mise à niveau de la chaîne d'outils
 - Service Docker `node` (`node:26.13.1`) avec `./frontend` monté et port Vite 5173.
 
-### Changed — Mise à niveau de la chaîne d'outils
+### Changed - Mise à niveau de la chaîne d'outils
 - Node.js mis à niveau en v26.13.1 sur l'hôte (winget LTS) et dans Docker.
 - Image PHP Docker figée sur 8.5.13 (au lieu de 8.4) ; Dockerfile simplifié pour les extensions natives de PHP 8.5.
 - Image MySQL Docker figée sur 8.4 ; les versions PHP/Node/MySQL sont paramétrables via `.env.example`.
@@ -74,4 +81,3 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `.env.example` avec les variables d'application, de base de données, Redis, mail et Sanctum.
 - `.gitignore` couvrant `.env`, `vendor/`, `node_modules/`, `storage/logs/*`, `.phpunit.cache` et `playwright-report/`.
 - `README.md` minimal et journal des commandes dans `docs/phase0-commands.md`.
-

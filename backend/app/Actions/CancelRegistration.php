@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Enums\EventStatus;
 use App\Enums\RegistrationStatus;
+use App\Events\RegistrationCancelled;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
@@ -14,11 +15,11 @@ class CancelRegistration
 {
     public function __invoke(Registration $registration, ?User $actor = null, ?string $reason = null): Registration
     {
-        return DB::transaction(function () use ($registration, $actor, $reason): Registration {
+        $result = DB::transaction(function () use ($registration, $actor, $reason): array {
             $lockedRegistration = Registration::query()->whereKey($registration->id)->lockForUpdate()->firstOrFail();
 
             if ($lockedRegistration->status === RegistrationStatus::Cancelled) {
-                return $lockedRegistration;
+                return [$lockedRegistration->load(['event', 'user']), false];
             }
 
             $lockedEvent = Event::query()->whereKey($lockedRegistration->event_id)->lockForUpdate()->firstOrFail();
@@ -33,18 +34,26 @@ class CancelRegistration
                 'status' => RegistrationStatus::Cancelled,
                 'cancelled_at' => now(),
                 'cancellation_reason' => $reason,
-            ]);
-            $lockedRegistration->save();
+            ])->save();
 
-            $confirmed = Registration::query()
-                ->where('event_id', $lockedEvent->id)
-                ->where('status', RegistrationStatus::Confirmed->value)
-                ->count();
+            $lockedEvent->forceFill([
+                'reserved_count' => Registration::query()
+                    ->where('event_id', $lockedEvent->id)
+                    ->where('status', RegistrationStatus::Confirmed)
+                    ->count(),
+            ])->save();
 
-            $lockedEvent->reserved_count = $confirmed;
-            $lockedEvent->save();
+            $fresh = $lockedRegistration->fresh(['event', 'user']) ?? $lockedRegistration->load(['event', 'user']);
 
-            return $lockedRegistration->fresh(['event', 'user']) ?? $lockedRegistration;
-        }, 3);
+            return [$fresh, true];
+        });
+
+        [$registration, $cancelled] = $result;
+
+        if ($cancelled) {
+            event(new RegistrationCancelled($registration));
+        }
+
+        return $registration;
     }
 }

@@ -4,10 +4,15 @@ namespace App\Providers;
 
 use App\Contracts\CapacityStrategyInterface;
 use App\Contracts\EventRepositoryInterface;
+use App\Events\RegistrationCancelled;
+use App\Events\RegistrationConfirmed;
+use App\Listeners\QueueRegistrationCancelledMail;
+use App\Listeners\QueueRegistrationConfirmedMail;
 use App\Repositories\EloquentEventRepository;
 use App\Support\FixedCapacityStrategy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+
+        Event::listen(RegistrationConfirmed::class, QueueRegistrationConfirmedMail::class);
+        Event::listen(RegistrationCancelled::class, QueueRegistrationCancelledMail::class);
     }
 
     /**
@@ -38,10 +46,6 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->id ?: $request->ip()));
 
-        // The "login" limiter (5/min per email + IP) is registered by
-        // FortifyServiceProvider because Fortify reads it from config/fortify.php.
-
-        RateLimiter::for('registration', fn (Request $request) => Limit::perHour(10)
-            ->by($request->ip()));
+        // The "login" limiter (5/min per email + IP) is registered by FortifyServiceProvider.
     }
 }

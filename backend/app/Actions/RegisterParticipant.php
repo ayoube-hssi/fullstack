@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Enums\EventStatus;
 use App\Enums\RegistrationStatus;
+use App\Events\RegistrationConfirmed;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
@@ -14,7 +15,7 @@ class RegisterParticipant
 {
     public function __invoke(Event $event, User $user): Registration
     {
-        return DB::transaction(function () use ($event, $user): Registration {
+        $registration = DB::transaction(function () use ($event, $user): Registration {
             $lockedEvent = Event::query()->whereKey($event->id)->lockForUpdate()->firstOrFail();
 
             if ($lockedEvent->status !== EventStatus::Published) {
@@ -35,47 +36,52 @@ class RegisterParticipant
                 ->lockForUpdate()
                 ->first();
 
-            if ($existing instanceof Registration && $existing->status === RegistrationStatus::Confirmed) {
+            if ($existing && $existing->status === RegistrationStatus::Confirmed) {
                 throw ValidationException::withMessages([
-                    'event' => 'Vous êtes déjà inscrit à cet événement.',
+                    'registration' => 'Vous êtes déjà inscrit à cet événement.',
                 ])->status(409);
             }
 
-            $confirmed = Registration::query()
+            $confirmedCount = Registration::query()
                 ->where('event_id', $lockedEvent->id)
-                ->where('status', RegistrationStatus::Confirmed->value)
+                ->where('status', RegistrationStatus::Confirmed)
                 ->count();
 
-            if ($confirmed >= $lockedEvent->capacity) {
+            if ($confirmedCount >= $lockedEvent->capacity) {
                 throw ValidationException::withMessages([
                     'event' => "Il n'y a plus de places disponibles.",
                 ])->status(409);
             }
 
-            $now = now();
-
-            if ($existing instanceof Registration) {
+            if ($existing) {
                 $existing->fill([
                     'status' => RegistrationStatus::Confirmed,
-                    'registered_at' => $now,
+                    'registered_at' => now(),
                     'cancelled_at' => null,
                     'cancellation_reason' => null,
-                ]);
-                $existing->save();
+                ])->save();
                 $registration = $existing;
             } else {
                 $registration = Registration::query()->create([
                     'event_id' => $lockedEvent->id,
                     'user_id' => $user->id,
                     'status' => RegistrationStatus::Confirmed,
-                    'registered_at' => $now,
+                    'registered_at' => now(),
                 ]);
             }
 
-            $lockedEvent->reserved_count = $confirmed + 1;
-            $lockedEvent->save();
+            $lockedEvent->forceFill([
+                'reserved_count' => Registration::query()
+                    ->where('event_id', $lockedEvent->id)
+                    ->where('status', RegistrationStatus::Confirmed)
+                    ->count(),
+            ])->save();
 
-            return $registration->fresh() ?? $registration;
-        }, 3);
+            return $registration->fresh(['event', 'user']) ?? $registration;
+        });
+
+        event(new RegistrationConfirmed($registration));
+
+        return $registration;
     }
 }
