@@ -2,7 +2,7 @@
 
 > **Projet :** Gestion des événements et inscriptions  
 > **Description :** Plateforme permettant de créer des événements, de gérer les places disponibles et de suivre les inscriptions des participants.  
-> **Stack :** Laravel 13 (API) · MySQL 8 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4  
+> **Stack :** Laravel 13 (API) — MySQL 8 — React 19 + JavaScript (Vite) — shadcn/ui — Tailwind CSS 4  
 > **Langue de l'interface :** français, textes écrits en dur (aucun système i18n)  
 > **Version du document :** 1.0 — 28/11/2026  
 > **Statut :** Proposition de feuille de route à valider avant le démarrage
@@ -82,7 +82,7 @@ Le cœur métier est la **garantie du nombre de places** : aucune inscription ne
 | ADR-005 | Réponses via `JsonApiResource` natif de Laravel 13 | Normalisation incluse dans le framework (includes, champs partiels, liens) ; zéro package supplémentaire | Resources `JsonResource` maison (enveloppe personnalisée, plus de code) |
 | ADR-006 | RBAC avec `spatie/laravel-permission` + Policies Laravel | Rôles `admin` / `organisateur` / `participant` ; les Policies restent la porte de sortie finale (autorisation par ressource) | Colonne `role` sur `users` + conditions dispersées dans les contrôleurs |
 | ADR-007 | Contrôle de capacité en **transaction avec verrou ligne** (`lockForUpdate`) + contrainte d'unicité | Garantit l'absence de surréservation et de doublons | Comptage sans verrou (race condition) ; confiance dans le frontend |
-| ADR-008 | Textes de l'interface **figés en français**, centralisés dans `src/lib/textes.ts` | Contrainte produit ; un seul endroit à corriger en cas de faute, pas de traduction dynamique | i18n (`vue-i18n`, `react-i18next`) — exclu |
+| ADR-008 | Textes de l'interface **figés en français**, centralisés dans `src/lib/textes.js` | Contrainte produit ; un seul endroit à corriger en cas de faute, pas de traduction dynamique | i18n (`vue-i18n`, `react-i18next`) — exclu |
 | ADR-009 | Tests backend **Pest**, frontend **Vitest + Testing Library**, E2E **Playwright** | Écosystème cohérent et rapide | Tests manuels uniquement |
 
 ### 2.1 Précision sur l'authentification
@@ -121,7 +121,7 @@ Les tokens Sanctum (`createToken()`) restent disponibles **uniquement** pour une
 
 | Composant | Version / choix | Rôle |
 |---|---|---|
-| React | 19 + TypeScript strict | UI |
+| React | 19 + JavaScript (ES Modules) | UI |
 | Vite | 6/7 | Build et serveur de dev |
 | Tailwind CSS | 4 via `@tailwindcss/vite` | Styles |
 | shadcn/ui | CLI `shadcn@latest`, style `new-york` | Composants accessibles (code source possédé) |
@@ -169,7 +169,7 @@ Les tokens Sanctum (`createToken()`) restent disponibles **uniquement** pour une
 | **Job + Queue** | `SendRegistrationEmail`, `SendEventReminder`, `ReconcileCapacity` | Opérations longues hors du cycle requête/réponse |
 | **Strategy** | `CapacityStrategyInterface` (`FixedCapacityStrategy`) | Évolution vers liste d'attente sans toucher au cas d'usage |
 | **Factory / Seeders** | `EventFactory`, `RegistrationFactory`, `DatabaseSeeder` | Jeu de données réaliste pour la démo et les tests |
-| **Facade (facade d'API client côté front)** | `src/lib/api/client.ts`, `eventsApi.ts`, `authApi.ts` | Un seul point pour les headers, erreurs et types |
+| **Facade (facade d'API client côté front)** | `src/lib/api/client.js`, `eventsApi.js`, `authApi.js` | Un seul point pour les headers, erreurs et types |
 | **Guard (front)** | `RequireAuth`, `RequireRole` dans React Router | Protection des routes côté client (jamais une sécurité, seulement de l'UX) |
 
 > ⚠️ **Ne pas sur-ingénierer :** Eloquent est déjà un active record. Le Repository n'est introduit **que** pour la recherche/filtrage complexe. Pas de « service plein » qui ré-exporte simplement Eloquent.
@@ -218,11 +218,11 @@ Les tokens Sanctum (`createToken()`) restent disponibles **uniquement** pour une
 ### 4.4 Règle de langue : textes figés en français
 
 - Aucune bibliothèque i18n, aucun fichier de traduction, aucune clé `t('...')`.
-- Les libellés sont écrits **en dur** dans le JSX, mais centralisés dans `src/lib/textes.ts` sous forme de constantes nommées :
+- Les libellés sont écrits **en dur** dans le JSX, mais centralisés dans `src/lib/textes.js` sous forme de constantes nommées :
 
-```ts
-// src/lib/textes.ts — textes figés en français (aucun système de traduction)
-export const TEXTES = {
+```js
+// src/lib/textes.js — textes figés en français (aucun système de traduction)
+export const textes = {
   appNom: 'Gestion des événements',
   navEvenements: 'Événements',
   navMesInscriptions: 'Mes inscriptions',
@@ -336,13 +336,14 @@ Full Stack/
     │   ├── lib/
     │   │   ├── api/                 # client, authApi, eventsApi, registrationsApi
     │   │   ├── schemas/             # schémas Zod
-    │   │   ├── textes.ts            # textes figés en français
-    │   │   └── utils.ts
+    │   │   ├── textes.js            # textes figés en français
+    │   │   └── utils.js
     │   ├── pages/
-    │   ├── types/                   # types générés depuis l'API
-    │   └── main.tsx
+    │   ├── main.jsx
+    │   └── router.jsx
     ├── components.json
-    ├── vite.config.ts
+    ├── jsconfig.json
+    ├── vite.config.js
     └── e2e/                         # tests Playwright
 ```
 
@@ -736,15 +737,14 @@ php artisan make:request Api/V1/CancelRegistrationRequest
 
 ### Phase 8 — Socle frontend React + shadcn/ui (1½ jour)
 
-**Objectif :** SPA typée, stylée avec shadcn, prête à consommer l'API.
+**Objectif :** SPA React JavaScript, stylée avec shadcn, prête à consommer l'API.
 
 **Commandes :**
 ```bash
-npm create vite@latest frontend -- --template react-ts
+npm create vite@latest frontend -- --template react
 cd frontend
 npm install
 npm install tailwindcss @tailwindcss/vite
-npm install -D @types/node
 npm install @tanstack/react-query react-router-dom axios \
             react-hook-form @hookform/resolvers zod sonner lucide-react date-fns
 npx shadcn@latest init
@@ -755,13 +755,13 @@ npx shadcn@latest add button input label card form table dialog \
 
 **Étapes :**
 1. `src/index.css` = `@import "tailwindcss";` + thème shadcn (`@theme inline`, variables clair/sombre). Forcer `lang="fr"` sur `<html>` et `<html dir="ltr">`.
-2. Alias `@/*` dans `tsconfig.json`, `tsconfig.app.json` et `vite.config.ts` ; `components.json` avec `"tailwind": { "config": "", "css": "src/index.css", "baseColor": "neutral", "cssVariables": true }`.
-3. Strict TypeScript : `strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`.
+2. Alias `@/*` dans `jsconfig.json` et `vite.config.js` ; `components.json` avec `"tsx": false` et `"tailwind": { "config": "", "css": "src/index.css", "baseColor": "neutral", "cssVariables": true }`.
+3. JavaScript moderne (ESM) : imports `@/*`, composants fonctionnels React, structure modulaire.
 4. Providers : `QueryClientProvider`, `Toaster` (sonner), `TooltipProvider`, gestionnaire d'erreurs global.
-5. Client Axios unique (`src/lib/api/client.ts`) avec `withCredentials: true`, intercepteur CSRF (`GET /sanctum/csrf-cookie` puis lecture de `XSRF-TOKEN`), intercepteur d'erreurs qui mappe les `errors` JSON:API vers des messages français.
-6. `src/lib/textes.ts` : tous les libellés visibles en français (voir §9).
+5. Client Axios unique (`src/lib/api/client.js`) avec `withCredentials: true`, intercepteur CSRF (`GET /sanctum/csrf-cookie` puis lecture de `XSRF-TOKEN`), intercepteur d'erreurs qui mappe les `errors` JSON:API vers des messages français.
+6. `src/lib/textes.js` : tous les libellés visibles en français (voir §9).
 7. Routeur React Router avec `ErrorBoundary`, layout public, layout authentifié, page 404 en français.
-8. Types TypeScript générés à partir des Resources (`src/types/api.ts`), alignés avec `docs/api.md`.
+8. Contrat API consommé via les modules `src/lib/api/*` (objets JSON:API), aligné avec `docs/api.md` (pas de génération de types TS).
 
 **DoD :** `npm run build` et `npm run lint` sans erreur ; une page d'accueil en français s'affiche avec des composants shadcn ; le client peut appeler `GET /api/v1/events` et afficher les données de test.
 
@@ -774,7 +774,7 @@ npx shadcn@latest add button input label card form table dialog \
 **Étapes :**
 1. Pages : `Connexion`, `Inscription`, `MotDePasseOublie`, `ReinitialisationMotDePasse`, `VerificationEmail`, `Profil`.
 2. Schémas Zod miroirs des Form Requests (messages en français), intégrés à React Hook Form via `@hookform/resolvers/zod`.
-3. `authApi.ts` : `register`, `login`, `logout`, `forgotPassword`, `resetPassword`, `me`, `updateProfile`.
+3. `authApi.js` : `register`, `login`, `logout`, `forgotPassword`, `resetPassword`, `me`, `updateProfile`.
 4. Hooks TanStack Query : `useMe`, `useLogin`, `useLogout` avec invalidation du cache et redirection.
 5. Guards `RequireAuth` et `RequireRole('admin'|'organisateur')` ; loading skeleton pendant la vérification de session (évite le flash de redirection).
 6. Gestion 401 globale : tentative de rafraîchissement de session puis redirection vers `/connexion` avec message en français.
@@ -867,7 +867,7 @@ npx shadcn@latest add button input label card form table dialog \
 
 ## 9. Catalogue des textes figés en français
 
-> Ces constantes sont à placer dans `src/lib/textes.ts`. Les messages Laravel équivalents vont dans `lang/fr/*.php`.
+> Ces constantes sont à placer dans `src/lib/textes.js`. Les messages Laravel équivalents vont dans `lang/fr/*.php`.
 
 ### Navigation et layout
 
@@ -991,7 +991,7 @@ npx playwright test
 ### 10.3 Qualité transversale
 
 - Couverture cible : backend ≥ 80 %, frontend ≥ 70 % sur la logique (pas sur le code généré shadcn).
-- Aucun `any` TypeScript hors code généré ; ESLint `strict` + `react-hooks` + `jsx-a11y`.
+- JavaScript (ESM) : ESLint `recommended` + `react-hooks` + `react-refresh`.
 - Pint et Prettier exécutés en pré-commit (Husky + lint-staged) et en CI.
 
 ---
@@ -1059,7 +1059,7 @@ php artisan queue:work --tries=3 --backoff=10
 php artisan schedule:work
 
 # Frontend
-npm create vite@latest frontend -- --template react-ts
+npm create vite@latest frontend -- --template react
 npx shadcn@latest add button card dialog form table sonner
 npm run dev
 npm run build
@@ -1119,3 +1119,21 @@ MAIL_MAILER=log   # mailpit en local, SMTP en prod
 ---
 
 **Fin du ROADMAP.md** — À valider avec le commanditaire avant de démarrer la Phase 0. Toute décision divergente doit être enregistrée comme un nouvel ADR dans `docs/adr/`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

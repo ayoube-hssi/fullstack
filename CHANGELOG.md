@@ -5,6 +5,14 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Added - Phase 8
+- Socle frontend React JavaScript (Vite) dans `frontend/` : alias `@`, Tailwind v4, composants shadcn-style (Button/Card/Badge/Input/Label/Skeleton), textes UI centralises en francais (`src/lib/textes.js`).
+- Client API Axios (`withCredentials`, CSRF Sanctum `/sanctum/csrf-cookie` + `XSRF-TOKEN`, mapping erreurs JSON:API en francais) et modules `eventsApi` / `authApi`.
+- TanStack Query, React Router, `ErrorBoundary`, page 404 francaise, layout public et pages `Accueil` / `Evenements` consommant `GET /api/v1/events` (etats chargement/vide/erreur).
+- Validation frontend : `npm run lint` et `npm run build` OK ; preuve d'appel API `GET /api/v1/events` (JSON:API).
+- `docs/phase8-commands.md`.
+
+
 ### Added - Phase 7
 - Notifications asynchrones inscription/annulation : événements domaine (`RegistrationConfirmed`/`RegistrationCancelled`), listeners et job `SendRegistrationMail` (queue `mail`, `afterCommit()`, retries/backoff).
 - Notifications mail en français (titre + date formatée fr) pour confirmation et annulation d'inscription.
@@ -81,3 +89,4 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `.env.example` avec les variables d'application, de base de données, Redis, mail et Sanctum.
 - `.gitignore` couvrant `.env`, `vendor/`, `node_modules/`, `storage/logs/*`, `.phpunit.cache` et `playwright-report/`.
 - `README.md` minimal et journal des commandes dans `docs/phase0-commands.md`.
+
