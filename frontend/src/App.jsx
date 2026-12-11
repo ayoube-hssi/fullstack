@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import { RouterProvider } from 'react-router-dom'
+import { setUnauthorizedHandler } from '@/lib/api/client'
 import { router } from '@/router'
 
 const queryClient = new QueryClient({
@@ -13,6 +15,13 @@ const queryClient = new QueryClient({
 })
 
 export default function App() {
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      queryClient.setQueryData(['auth', 'me'], null)
+    })
+    return () => setUnauthorizedHandler(null)
+  }, [])
+
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />

@@ -5,6 +5,16 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Added - Phase 9
+- Frontend auth complet (SPA) : pages Connexion, Inscription, Mot de passe oublie, Reinitialisation, Verification e-mail, Profil.
+- Schemas Zod (FR) + React Hook Form pour les formulaires auth/profil/mot de passe ; mapping des erreurs JSON:API vers les champs/messages.
+- Hooks TanStack Query auth (`useMe`, login/register/logout/reset/update profile/password) avec invalidation cache et deconnexion qui vide la session cote client.
+- Guards `RequireAuth` / `RequireGuest` / `RequireRole` avec skeleton de session (anti flash redirection) et gestion 401 (message FR + redirection connexion).
+- Navigation header sensible a l'etat connecte (profil/deconnexion).
+- `docs/phase9-commands.md`.
+
+
+
 ### Added - Phase 8
 - Socle frontend React JavaScript (Vite) dans `frontend/` : alias `@`, Tailwind v4, composants shadcn-style (Button/Card/Badge/Input/Label/Skeleton), textes UI centralises en francais (`src/lib/textes.js`).
 - Client API Axios (`withCredentials`, CSRF Sanctum `/sanctum/csrf-cookie` + `XSRF-TOKEN`, mapping erreurs JSON:API en francais) et modules `eventsApi` / `authApi`.
@@ -90,3 +100,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `.gitignore` couvrant `.env`, `vendor/`, `node_modules/`, `storage/logs/*`, `.phpunit.cache` et `playwright-report/`.
 - `README.md` minimal et journal des commandes dans `docs/phase0-commands.md`.
 
+
+
+
+
+- Smoke navigateur automatise Phase 9 (Playwright + Edge headless, SPA locale) : `/profil` non auth -> `/connexion` avec skeleton + message FR `connexionRequise` ; login admin -> `/profil` ; action protegee forcee 401 -> redirect `/connexion` + message FR `sessionExpiree` + UI auth nettoyee ; `/profil` garde apres 401/logout ; guard role (`/admin/acces`) : non-auth -> `/connexion`, participant refuse (redirige), admin autorise ; logout nettoie session/cache.

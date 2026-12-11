@@ -1,9 +1,21 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { CalendarDays } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useLogout, useMe } from '@/lib/api/authHooks'
 import { textes } from '@/lib/textes'
 
 export function LayoutPublic() {
+  const navigate = useNavigate()
+  const { data } = useMe()
+  const logout = useLogout()
+  const user = data?.data
+  const name = user?.attributes?.name
+
+  async function onLogout() {
+    await logout.mutateAsync()
+    navigate('/connexion', { replace: true, state: { message: textes.auth.deconnexionReussie } })
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b bg-background/95 backdrop-blur">
@@ -17,7 +29,14 @@ export function LayoutPublic() {
           <nav className="flex items-center gap-2">
             <Button asChild variant="ghost"><NavLink to="/">{textes.navigation.accueil}</NavLink></Button>
             <Button asChild variant="ghost"><NavLink to="/evenements">{textes.navigation.evenements}</NavLink></Button>
-            <Button asChild variant="outline"><Link to="/connexion">{textes.navigation.connexion}</Link></Button>
+            {user ? (
+              <>
+                <Button asChild variant="ghost"><NavLink to="/profil">{name || textes.navigation.monProfil}</NavLink></Button>
+                <Button variant="outline" onClick={onLogout} disabled={logout.isPending}>{textes.navigation.deconnexion}</Button>
+              </>
+            ) : (
+              <Button asChild variant="outline"><Link to="/connexion">{textes.navigation.connexion}</Link></Button>
+            )}
           </nav>
         </div>
       </header>
