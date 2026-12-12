@@ -9,9 +9,18 @@ export const api = axios.create({
   withXSRFToken: true,
   headers: {
     Accept: 'application/vnd.api+json',
-    'Content-Type': 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
   },
+})
+
+api.interceptors.request.use((config) => {
+  const method = (config.method || 'get').toLowerCase()
+  if (['post', 'put', 'patch', 'delete'].includes(method)) {
+    config.headers['Content-Type'] = config.headers['Content-Type'] ?? 'application/json'
+  } else {
+    delete config.headers['Content-Type']
+  }
+  return config
 })
 
 export class ApiError extends Error {
@@ -69,13 +78,10 @@ function setSessionExpiredMessage() {
 
 function redirectToLogin() {
   if (typeof window === 'undefined') return
-  // Hard redirect: clears in-memory TanStack state and prevents SPA guard/message races.
   window.location.assign('/connexion')
 }
 
 async function attemptSessionRefresh() {
-  // Sanctum SPA cookie session: "refresh" = re-probe /me once.
-  // If /me succeeds, session is still valid (transient 401) -> do not force logout.
   try {
     await api.get('/api/v1/me', {
       headers: { Accept: 'application/vnd.api+json' },
@@ -101,12 +107,10 @@ api.interceptors.response.use(
       const isLoginAttempt = url.includes('/api/v1/login') || url.includes('/api/v1/two-factor-challenge')
       const onAuthPage = typeof window !== 'undefined' && ['/connexion', '/inscription', '/mot-de-passe-oublie', '/reinitialiser-mot-de-passe'].some((p) => window.location.pathname.startsWith(p))
 
-      // /me probe 401 outside auth pages: clear stale auth cache, let guards decide redirect.
       if (isAuthProbe && !onAuthPage && !config?._skipAuth401Handling) {
         try { onUnauthorized?.() } catch { /* ignore */ }
       }
 
-      // Protected action 401: attempt session refresh once, then redirect to /connexion with FR message.
       if (!isAuthProbe && !isLoginAttempt && !onAuthPage && !handlingUnauthorized && !config?._skipAuth401Handling && typeof window !== 'undefined') {
         handlingUnauthorized = true
         const refreshed = await attemptSessionRefresh()
@@ -115,8 +119,6 @@ api.interceptors.response.use(
           return Promise.reject(new ApiError(extractMessage(data, status), status, data?.errors))
         }
         handlingUnauthorized = false
-        // Set message before hard redirect. Do NOT call onUnauthorized() here:
-        // it triggers SPA guard navigation with a different message and races the redirect.
         setSessionExpiredMessage()
         redirectToLogin()
         return Promise.reject(new ApiError(textes.erreurs.sessionExpiree, status, data?.errors))

@@ -27,7 +27,7 @@ export default function LoginPage() {
   const location = useLocation()
   const login = useLogin()
   const [formError, setFormError] = useState(null)
-  const [infoMessage, setInfoMessage] = useState(() => location.state?.message ?? readAuthMessage())
+  const [infoMessage] = useState(() => location.state?.message ?? readAuthMessage())
 
   useEffect(() => {
     if (location.state?.message) {

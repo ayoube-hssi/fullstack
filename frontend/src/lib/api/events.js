@@ -12,12 +12,13 @@ function cleanParams(params) {
 export const eventsApi = {
   async list(filters = {}) {
     const params = cleanParams({
-      'filter[q]': filters.q,
+      q: filters.q,
       'filter[category]': filters.category,
       'filter[status]': filters.status,
-      'filter[from]': filters.from,
-      'filter[to]': filters.to,
-      sort: filters.sort ?? '-starts_at',
+      'filter[starts_after]': filters.from,
+      'filter[starts_before]': filters.to,
+      'filter[available]': filters.available ? '1' : undefined,
+      sort: filters.sort ?? 'starts_at',
       'page[number]': filters.page ?? 1,
       'page[size]': filters.perPage ?? 9,
       include: filters.include ?? 'category',
@@ -31,6 +32,13 @@ export const eventsApi = {
     const { data } = await api.get(`/api/v1/events/${encodeURIComponent(slug)}`, {
       params: { include: 'organizer,category' },
     })
+    return data
+  },
+}
+
+export const categoriesApi = {
+  async list() {
+    const { data } = await api.get('/api/v1/categories')
     return data
   },
 }

@@ -15,6 +15,7 @@ use Laravel\Fortify\Http\Controllers\ProfileInformationController;
 */
 Route::get('/events', [EventController::class, 'index']);
 Route::get('/events/{event:slug}', [EventController::class, 'show']);
+Route::get('/categories', [\App\Http\Controllers\Api\V1\CategoryController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------

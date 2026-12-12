@@ -13,6 +13,7 @@ const statusVariant = {
 }
 
 function formatDate(value) {
+  if (!value) return '—'
   return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(value))
 }
 
@@ -34,14 +35,12 @@ export function EventCard({ event }) {
       <CardContent className="space-y-2 text-sm text-muted-foreground">
         <p className="flex items-center gap-2"><CalendarDays className="size-4" /><span>{formatDate(a.starts_at)}</span></p>
         <p className="flex items-center gap-2"><MapPin className="size-4" /><span>{a.location}</span></p>
-        <p className="flex items-center gap-2">
-          <Users className="size-4" />
-          <span>{isFull ? textes.evenements.complet : `${a.remaining_places} ${textes.evenements.placesRestantes.toLowerCase()}`}</span>
-        </p>
+        <p className="flex items-center gap-2"><Users className="size-4" /><span>{isFull ? textes.evenements.complet : `${a.remaining_places} ${textes.evenements.placesRestantes.toLowerCase()}`}</span></p>
+        {a.category?.name ? <p className="text-xs">{textes.evenements.categorie} : {a.category.name}</p> : null}
       </CardContent>
-      <CardFooter>
-        <Button asChild variant="outline" className="w-full">
-          <Link to={`/evenements/${a.slug}`}>{textes.evenements.voirDetail}</Link>
+      <CardFooter className="mt-auto">
+        <Button asChild className="w-full">
+          <Link to={`/evenements/${encodeURIComponent(a.slug)}`}>{textes.evenements.voirDetail}</Link>
         </Button>
       </CardFooter>
     </Card>
@@ -51,23 +50,36 @@ export function EventCard({ event }) {
 export function EventCardSkeleton() {
   return (
     <Card className="h-full">
-      <CardHeader><div className="space-y-2"><div className="h-5 w-3/4 animate-pulse rounded bg-accent" /><div className="h-4 w-full animate-pulse rounded bg-accent" /></div></CardHeader>
-      <CardContent className="space-y-2"><div className="h-4 w-2/3 animate-pulse rounded bg-accent" /><div className="h-4 w-1/2 animate-pulse rounded bg-accent" /><div className="h-4 w-1/3 animate-pulse rounded bg-accent" /></CardContent>
-      <CardFooter><div className="h-9 w-full animate-pulse rounded bg-accent" /></CardFooter>
+      <CardHeader className="space-y-2">
+        <div className="h-5 w-3/4 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-full animate-pulse rounded bg-muted" />
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
+      </CardContent>
+      <CardFooter>
+        <div className="h-9 w-full animate-pulse rounded bg-muted" />
+      </CardFooter>
     </Card>
   )
 }
 
 export function EmptyState({ message }) {
-  return <div className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground"><p>{message}</p></div>
+  return (
+    <div className="rounded-xl border border-dashed bg-muted/20 px-6 py-10 text-center text-sm text-muted-foreground">
+      {message}
+    </div>
+  )
 }
 
 export function ErrorState({ message, onRetry }) {
   return (
-    <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-6 text-center">
-      <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive"><AlertCircle className="size-5" /></div>
-      <p className="mb-4 text-sm text-foreground">{message}</p>
-      {onRetry && <Button variant="outline" onClick={onRetry}>{textes.app.reessayer}</Button>}
+    <div className="flex flex-col items-center gap-3 rounded-xl border border-destructive/20 bg-destructive/5 px-6 py-8 text-center">
+      <AlertCircle className="size-5 text-destructive" />
+      <p className="text-sm text-muted-foreground">{message}</p>
+      {onRetry ? <Button variant="outline" onClick={onRetry}>{textes.app.reessayer}</Button> : null}
     </div>
   )
 }

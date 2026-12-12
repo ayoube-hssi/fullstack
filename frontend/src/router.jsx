@@ -4,6 +4,7 @@ import { RequireGuest } from '@/components/auth/RequireGuest'
 import { RequireRole } from '@/components/auth/RequireRole'
 import { LayoutPublic } from '@/components/layout/LayoutPublic'
 import ErrorPage from '@/pages/ErrorPage'
+import EventDetailPage from '@/pages/EventDetailPage'
 import EventsPage from '@/pages/EventsPage'
 import ForgotPasswordPage from '@/pages/ForgotPasswordPage'
 import HomePage from '@/pages/HomePage'
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'evenements', element: <EventsPage /> },
+      { path: 'evenements/:slug', element: <EventDetailPage /> },
       {
         element: <RequireGuest />,
         children: [
@@ -31,26 +33,16 @@ export const router = createBrowserRouter([
           { path: 'reinitialiser-mot-de-passe', element: <ResetPasswordPage /> },
         ],
       },
-      { path: 'verification-email', element: <VerifyEmailPage /> },
       {
         element: <RequireAuth />,
         children: [
+          { path: 'verification-email', element: <VerifyEmailPage /> },
           { path: 'profil', element: <ProfilePage /> },
         ],
       },
       {
-        element: <RequireRole role="admin" />,
-        children: [
-          {
-            path: 'admin/acces',
-            element: (
-              <div className="mx-auto max-w-4xl py-8">
-                <h1 className="text-2xl font-semibold">Zone admin</h1>
-                <p className="text-muted-foreground mt-2">Accès réservé aux administrateurs.</p>
-              </div>
-            ),
-          },
-        ],
+        path: 'admin/acces',
+        element: <RequireRole role="admin"><div className="rounded-xl border bg-card p-8"><h1 className="text-2xl font-semibold">Zone admin</h1><p className="mt-2 text-muted-foreground">Accès réservé aux administrateurs.</p></div></RequireRole>,
       },
       { path: '*', element: <NotFoundPage /> },
     ],

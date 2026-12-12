@@ -1,4 +1,24 @@
 # Changelog
+## [Phase 10 - Catalogue public + détail événement] - 2026-12-12
+
+### Added
+- Endpoint public `GET /api/v1/categories` pour alimenter le filtre catégorie du catalogue.
+- Page catalogue `/evenements` (TanStack Query, clé `['events','list',filters]`) avec recherche debounce 300 ms, filtres catégorie/période/statut/disponibilité, tri, pagination, URL query params partageables, états FR (skeleton, vide, erreur + réessayer).
+- Page détail `/evenements/:slug` avec informations complètes, image signée, CTA inscription conditionnel, compteur places restantes optimiste avec rollback, et titre page FR.
+- Client API `registrationsApi` (CSRF + register/cancel/mine) et intégration route détail.
+
+### Changed
+- `EventFilterData` accepte les paramètres de recherche `q` / `filter[q]` / `filter[search]`.
+- `RegistrationResource` expose `event_id` et `user_id` dans les attributs.
+- Client Axios frontend: pas de `Content-Type` par défaut sur GET (évite préflight navigateur bloquant); JSON explicite sur mutations.
+- Mutation inscription/annulation: appel `fetch` same-origin (credentials + CSRF + timeout) pour fiabilité navigateur.
+
+### Verification
+- `docker compose exec -T -w /app node npm run lint` (PASS).
+- `docker compose exec -T -w /app node npm run build` (PASS, warning chunk > 500 kB uniquement).
+- `docker compose exec -T -w /var/www php php -l ...` (PASS sur fichiers PHP modifiés).
+- Smoke Playwright E2E stable (Edge headless, `smoke_p10_e2e_final.mjs`, `RESULT=PASS`): catalogue/filtres/debounce 300 ms/URL/état vide FR/partage URL/détail/redirect connexion non-auth vérifiés; inscription `POST /api/v1/events/8/registrations` 201, compteur 14->13 (optimiste), reload affiche « Vous êtes déjà inscrit à cet événement ».
+
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).

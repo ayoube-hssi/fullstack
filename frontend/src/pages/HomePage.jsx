@@ -23,16 +23,20 @@ export default function HomePage() {
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{textes.accueil.heroTitre}</h1>
           <p className="text-base text-muted-foreground sm:text-lg">{textes.accueil.heroSousTitre}</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button asChild><Link to="/evenements">{textes.accueil.voirEvenements}<ArrowRight className="size-4" /></Link></Button>
-            <Button asChild variant="outline"><Link to="/inscription">{textes.navigation.inscription}</Link></Button>
+            <Button asChild size="lg">
+              <Link to="/evenements">{textes.accueil.voirEvenements} <ArrowRight className="size-4" /></Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/inscription">{textes.navigation.inscription}</Link>
+            </Button>
           </div>
         </div>
+      </section>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          <Card><CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Search className="size-4" /> Découvrir</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">Trouvez des événements par date, catégorie ou mot-clé.</CardContent></Card>
-          <Card><CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><CalendarCheck className="size-4" /> S'inscrire</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">Réservez votre place en toute sécurité, sans surréservation.</CardContent></Card>
-          <Card><CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><ShieldCheck className="size-4" /> Gérer</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">Suivez vos inscriptions et recevez des rappels par e-mail.</CardContent></Card>
-        </div>
+      <section className="grid gap-4 md:grid-cols-3">
+        <Feature icon={Search} title="Recherche simple" text="Trouvez rapidement un événement par mot-clé, catégorie ou période." />
+        <Feature icon={CalendarCheck} title="Inscription en ligne" text="Inscrivez-vous en quelques clics et suivez vos places." />
+        <Feature icon={ShieldCheck} title="Accès sécurisé" text="Connexion sécurisée et rôles adaptés à chaque profil." />
       </section>
 
       <section className="space-y-4">
@@ -41,14 +45,39 @@ export default function HomePage() {
             <h2 className="text-2xl font-semibold tracking-tight">{textes.accueil.sectionProchains}</h2>
             <p className="text-sm text-muted-foreground">{textes.accueil.sectionProchainsDescription}</p>
           </div>
-          <Button asChild variant="ghost"><Link to="/evenements">Tout voir</Link></Button>
+          <Button asChild variant="ghost"><Link to="/evenements">{textes.navigation.evenements}</Link></Button>
         </div>
 
-        {isLoading && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 3 }).map((_, i) => <EventCardSkeleton key={i} />)}</div>}
-        {isError && <ErrorState message={textes.accueil.erreurChargement} onRetry={() => void refetch()} />}
-        {!isLoading && !isError && events.length === 0 && <EmptyState message={textes.accueil.aucunEvenement} />}
-        {!isLoading && !isError && events.length > 0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{events.map((event) => <EventCard key={event.id} event={event} />)}</div>}
+        {isError ? <ErrorState message={textes.accueil.erreurChargement} onRetry={() => refetch()} /> : null}
+
+        {isLoading ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => <EventCardSkeleton key={i} />)}
+          </div>
+        ) : null}
+
+        {!isLoading && !isError && events.length === 0 ? <EmptyState message={textes.accueil.aucunEvenement} /> : null}
+
+        {!isLoading && !isError && events.length > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {events.map((event) => <EventCard key={event.id} event={event} />)}
+          </div>
+        ) : null}
       </section>
     </div>
+  )
+}
+
+function Feature({ icon, title, text }) { const Icon = icon
+  return (
+    <Card>
+      <CardHeader className="space-y-3">
+        <div className="inline-flex size-10 items-center justify-center rounded-md bg-muted">
+          <Icon className="size-5" />
+        </div>
+        <CardTitle className="text-base">{title}</CardTitle>
+      </CardHeader>
+      <CardContent className="pt-0 text-sm text-muted-foreground">{text}</CardContent>
+    </Card>
   )
 }

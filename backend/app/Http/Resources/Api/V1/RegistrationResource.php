@@ -41,6 +41,8 @@ class RegistrationResource extends JsonResource
         $attributes = [
             'status' => $status->value,
             'status_label' => $status->label(),
+            'event_id' => $this->event_id,
+            'user_id' => $this->user_id,
             'registered_at' => $this->registered_at->toAtomString(),
             'cancelled_at' => $this->cancelled_at?->toAtomString(),
             'cancellation_reason' => $this->cancellation_reason,
