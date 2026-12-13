@@ -10,6 +10,8 @@ export function LayoutPublic() {
   const logout = useLogout()
   const user = data?.data
   const name = user?.attributes?.name
+  const permissions = user?.attributes?.permissions ?? []
+  const canOrganize = permissions.includes('events.create')
 
   async function onLogout() {
     await logout.mutateAsync()
@@ -19,23 +21,28 @@ export function LayoutPublic() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2">
           <Link to="/" className="flex items-center gap-2 font-semibold">
             <span className="inline-flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <CalendarDays className="size-4" />
             </span>
             <span>{textes.app.nom}</span>
           </Link>
-          <nav className="flex items-center gap-2">
-            <Button asChild variant="ghost"><NavLink to="/">{textes.navigation.accueil}</NavLink></Button>
-            <Button asChild variant="ghost"><NavLink to="/evenements">{textes.navigation.evenements}</NavLink></Button>
+          <nav className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+            <Button asChild variant="ghost" size="sm"><NavLink to="/">{textes.navigation.accueil}</NavLink></Button>
+            <Button asChild variant="ghost" size="sm"><NavLink to="/evenements">{textes.navigation.evenements}</NavLink></Button>
             {user ? (
               <>
-                <Button asChild variant="ghost"><NavLink to="/profil">{name || textes.navigation.monProfil}</NavLink></Button>
-                <Button variant="outline" onClick={onLogout} disabled={logout.isPending}>{textes.navigation.deconnexion}</Button>
+                <Button asChild variant="ghost" size="sm"><NavLink to="/tableau-de-bord">{textes.navigation.tableauDeBord}</NavLink></Button>
+                <Button asChild variant="ghost" size="sm"><NavLink to="/mes-inscriptions">{textes.navigation.mesInscriptions}</NavLink></Button>
+                {canOrganize ? (
+                  <Button asChild variant="ghost" size="sm"><NavLink to="/mes-evenements">{textes.navigation.mesEvenements}</NavLink></Button>
+                ) : null}
+                <Button asChild variant="ghost" size="sm"><NavLink to="/profil">{name || textes.navigation.monProfil}</NavLink></Button>
+                <Button variant="outline" size="sm" onClick={onLogout} disabled={logout.isPending}>{textes.navigation.deconnexion}</Button>
               </>
             ) : (
-              <Button asChild variant="outline"><Link to="/connexion">{textes.navigation.connexion}</Link></Button>
+              <Button asChild variant="outline" size="sm"><Link to="/connexion">{textes.navigation.connexion}</Link></Button>
             )}
           </nav>
         </div>

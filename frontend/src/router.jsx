@@ -1,15 +1,21 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { RequireAuth } from '@/components/auth/RequireAuth'
 import { RequireGuest } from '@/components/auth/RequireGuest'
+import { RequirePermission } from '@/components/auth/RequirePermission'
 import { RequireRole } from '@/components/auth/RequireRole'
 import { LayoutPublic } from '@/components/layout/LayoutPublic'
+import DashboardPage from '@/pages/DashboardPage'
 import ErrorPage from '@/pages/ErrorPage'
 import EventDetailPage from '@/pages/EventDetailPage'
 import EventsPage from '@/pages/EventsPage'
 import ForgotPasswordPage from '@/pages/ForgotPasswordPage'
+import FormulaireEvenementPage from '@/pages/FormulaireEvenementPage'
+import GestionEvenementsPage from '@/pages/GestionEvenementsPage'
 import HomePage from '@/pages/HomePage'
 import LoginPage from '@/pages/LoginPage'
+import MesInscriptionsPage from '@/pages/MesInscriptionsPage'
 import NotFoundPage from '@/pages/NotFoundPage'
+import ParticipantsPage from '@/pages/ParticipantsPage'
 import ProfilePage from '@/pages/ProfilePage'
 import RegisterPage from '@/pages/RegisterPage'
 import ResetPasswordPage from '@/pages/ResetPasswordPage'
@@ -38,6 +44,17 @@ export const router = createBrowserRouter([
         children: [
           { path: 'verification-email', element: <VerifyEmailPage /> },
           { path: 'profil', element: <ProfilePage /> },
+          { path: 'tableau-de-bord', element: <DashboardPage /> },
+          { path: 'mes-inscriptions', element: <MesInscriptionsPage /> },
+          {
+            element: <RequirePermission permission="events.create" />,
+            children: [
+              { path: 'mes-evenements', element: <GestionEvenementsPage /> },
+              { path: 'mes-evenements/nouveau', element: <FormulaireEvenementPage /> },
+              { path: 'mes-evenements/:id/modifier', element: <FormulaireEvenementPage /> },
+              { path: 'mes-evenements/:id/participants', element: <ParticipantsPage /> },
+            ],
+          },
         ],
       },
       {

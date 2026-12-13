@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\AdminUserController;
 use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\MeEventController;
+use App\Http\Controllers\Api\V1\MeStatsController;
 use App\Http\Controllers\Api\V1\RegistrationController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordController;
@@ -31,6 +33,10 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/me', MeController::class);
     Route::patch('/me', [ProfileInformationController::class, 'update']);
     Route::put('/me/password', [PasswordController::class, 'update']);
+
+    Route::get('/me/stats', MeStatsController::class);
+    Route::get('/me/events', [MeEventController::class, 'index']);
+    Route::get('/me/events/{event}', [MeEventController::class, 'show']);
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->group(function (): void {

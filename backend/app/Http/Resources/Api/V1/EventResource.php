@@ -51,6 +51,8 @@ class EventResource extends JsonResource
             'capacity' => $this->capacity,
             'reserved_count' => $this->reserved_count,
             'remaining_places' => max(0, (int) $this->capacity - (int) $this->reserved_count),
+            'category_id' => $this->category_id,
+            'organizer_id' => $this->organizer_id,
             'status' => $status->value,
             'status_label' => $status->label(),
             'cover_path' => $this->cover_path,

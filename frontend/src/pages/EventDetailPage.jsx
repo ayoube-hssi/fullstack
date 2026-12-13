@@ -6,7 +6,9 @@ import { ErrorState } from '@/components/EventCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useToast } from '@/components/ui/toast'
 import { useMe } from '@/lib/api/authHooks'
 import { eventsApi } from '@/lib/api/events'
 import { ApiError } from '@/lib/api/client'
@@ -36,7 +38,10 @@ export default function EventDetailPage() {
   const queryClient = useQueryClient()
   const meQuery = useMe()
   const user = meQuery.data?.data ?? null
+  const toast = useToast()
   const [justConfirmed, setJustConfirmed] = useState(false)
+  const [registerOpen, setRegisterOpen] = useState(false)
+  const [cancelOpen, setCancelOpen] = useState(false)
 
   const eventQuery = useQuery({
     queryKey: ['events', 'detail', slug],
@@ -74,13 +79,16 @@ export default function EventDetailPage() {
       })
       return { previous }
     },
-    onError: (_err, _vars, ctx) => {
+    onError: (error, _vars, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(['events', 'detail', slug], ctx.previous)
       setJustConfirmed(false)
+      toast.error(error?.message || textes.erreurs.generique)
     },
     onSuccess: (data) => {
       const reg = data?.data
       setJustConfirmed(true)
+      setRegisterOpen(false)
+      toast.success(textes.evenements.inscriptionConfirmee)
       if (!reg) return
       queryClient.setQueryData(['registrations', 'me'], (old) => {
         const current = old?.data ?? []
@@ -117,12 +125,15 @@ export default function EventDetailPage() {
       })
       return { previous }
     },
-    onError: (_err, _vars, ctx) => {
+    onError: (error, _vars, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(['events', 'detail', slug], ctx.previous)
+      toast.error(error?.message || textes.erreurs.generique)
     },
     onSuccess: () => {
       registerMutation.reset()
       setJustConfirmed(false)
+      setCancelOpen(false)
+      toast.success(textes.mesInscriptions.annulationReussie)
       queryClient.setQueryData(['registrations', 'me'], (old) => {
         const current = old?.data ?? []
         return { ...(old ?? {}), data: current.filter((r) => String(r.id) !== String(activeRegistration?.id)) }
@@ -168,7 +179,7 @@ export default function EventDetailPage() {
       navigate('/connexion', { state: { from: location, message: textes.auth.connexionRequise } })
       return
     }
-    registerMutation.mutate()
+    setRegisterOpen(true)
   }
 
   return (
@@ -232,7 +243,7 @@ export default function EventDetailPage() {
               <div className="space-y-3">
                 {!justConfirmed ? <p className="rounded-md border bg-emerald-50 p-3 text-sm text-emerald-800">{textes.evenements.dejaInscrit}</p> : null}
                 {activeRegistration ? (
-                  <Button variant="outline" className="w-full" onClick={() => cancelMutation.mutate()} disabled={cancelMutation.isPending}>
+                  <Button variant="outline" className="w-full" onClick={() => setCancelOpen(true)} disabled={cancelMutation.isPending}>
                     {cancelMutation.isPending ? textes.app.chargement : textes.evenements.annulerInscription}
                   </Button>
                 ) : (
@@ -254,6 +265,47 @@ export default function EventDetailPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Dialog open={registerOpen} onOpenChange={setRegisterOpen}>
+        <DialogHeader>
+          <DialogTitle>{textes.evenements.modalTitre}</DialogTitle>
+          <DialogDescription>{textes.evenements.modalConditions}</DialogDescription>
+        </DialogHeader>
+
+        <div className="mt-4 space-y-2 rounded-md border bg-muted/30 p-4 text-sm">
+          <p className="font-semibold">{textes.evenements.modalRecapitulatif}</p>
+          <p><span className="text-muted-foreground">{textes.formulaireEvenement.titreLabel} : </span>{a.title}</p>
+          <p><span className="text-muted-foreground">{textes.evenements.date} : </span>{formatDate(a.starts_at)}</p>
+          <p><span className="text-muted-foreground">{textes.evenements.lieu} : </span>{a.location}</p>
+          <p><span className="text-muted-foreground">{textes.evenements.placesRestantes} : </span>{a.remaining_places}</p>
+        </div>
+
+        {mutationMessage ? <p className="mt-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{mutationMessage}</p> : null}
+
+        <DialogFooter>
+          <Button variant="outline" onClick={() => setRegisterOpen(false)} disabled={registerMutation.isPending}>
+            {textes.actions.retour}
+          </Button>
+          <Button onClick={() => registerMutation.mutate()} disabled={registerMutation.isPending}>
+            {registerMutation.isPending ? textes.evenements.inscriptionEnCours : textes.evenements.modalConfirmer}
+          </Button>
+        </DialogFooter>
+      </Dialog>
+
+      <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
+        <DialogHeader>
+          <DialogTitle>{textes.evenements.annulerTitre}</DialogTitle>
+          <DialogDescription>{textes.evenements.annulerConfirmation}</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => setCancelOpen(false)} disabled={cancelMutation.isPending}>
+            {textes.actions.retour}
+          </Button>
+          <Button variant="destructive" onClick={() => cancelMutation.mutate()} disabled={cancelMutation.isPending}>
+            {cancelMutation.isPending ? textes.app.chargement : textes.actions.confirmer}
+          </Button>
+        </DialogFooter>
+      </Dialog>
     </div>
   )
 }

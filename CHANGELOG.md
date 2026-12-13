@@ -1,4 +1,27 @@
 # Changelog
+## [Phase 11 - Gestion des inscriptions et tableau de bord] - 2026-12-13
+
+### Added
+- Endpoints privés `GET /api/v1/me/events` (liste organisateur, brouillons inclus), `GET /api/v1/me/events/{event}` (détail propriétaire, brouillons inclus) et `GET /api/v1/me/stats` (compteurs strictement scopés à l'utilisateur connecté).
+- Pages participant : `/mes-inscriptions` (liste paginée, statut, lien événement, annulation avec `Dialog` de confirmation et toast) et `/tableau-de-bord` (cartes statistiques, taux de remplissage `Progress`, accès rapides).
+- Pages organisateur : `/mes-evenements` (tableau, recherche debounce 300 ms, filtre statut, taux de remplissage, actions Modifier/Publier/Annuler/Voir les inscriptions), formulaire création/édition React Hook Form + Zod (`ends_at > starts_at`, date limite avant le début, aperçu du slug), page `/mes-evenements/:id/participants` (recherche, filtre statut, export CSV).
+- Modale de confirmation d'inscription avec récapitulatif et conditions sur la page détail événement, toasts succès/erreur pour inscription, annulation, création, publication et annulation d'événement.
+- Primitives UI locales : `dialog`, `table`, `progress`, `select`, `textarea`, `toast` et composant `Pagination` réutilisable.
+- Garde `RequirePermission` (refus FR « Vous n'avez pas accès à cette page. ») et liens de navigation authentifiés (tableau de bord, mes inscriptions, mes événements).
+- `MeEventController`, `MeStatsController`, tests `MeDashboardApiTest` (scope organisateur, brouillons, stats, 401/403).
+- `docs/phase11-commands.md`.
+
+### Changed
+- `EventResource` expose `category_id` et `organizer_id`.
+- `config/cors.php` expose `Content-Disposition` pour récupérer le nom réel des exports CSV.
+- Client API frontend factorisé (`http.js` : JSON/CSRF/timeout/blob + message d'erreur) et clients `eventsApi`/`registrationsApi`/`statsApi` étendus.
+
+### Verification
+- `docker compose exec -T -w /app node npm run lint` (PASS).
+- `docker compose exec -T -w /app node npm run build` (PASS, warning chunk > 500 kB uniquement).
+- `docker compose exec -T -w /var/www php php artisan test` (PASS, 109 tests / 504 assertions).
+- E2E Playwright Edge headless `smoke_p11_e2e.mjs` : `RESULT=PASS` (création → publication → inscription → participants → annulation, validation dates, export CSV, refus participant).
+
 ## [Phase 10 - Catalogue public + détail événement] - 2026-12-12
 
 ### Added

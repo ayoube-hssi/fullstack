@@ -1,4 +1,5 @@
 import { api } from '@/lib/api/client'
+import { getJson, requestJson } from '@/lib/api/http'
 
 function cleanParams(params) {
   const out = {}
@@ -34,11 +35,50 @@ export const eventsApi = {
     })
     return data
   },
+
+  async mine(filters = {}) {
+    const params = cleanParams({
+      q: filters.q,
+      status: filters.status,
+      'page[number]': filters.page ?? 1,
+      page: filters.page ?? 1,
+      per_page: filters.perPage ?? 15,
+    })
+    const { data } = await api.get('/api/v1/me/events', { params })
+    return data
+  },
+
+  async getMine(eventId) {
+    const { data } = await api.get(`/api/v1/me/events/${eventId}`)
+    return data
+  },
+
+  async create(payload) {
+    return requestJson('POST', '/api/v1/events', payload)
+  },
+
+  async update(eventId, payload) {
+    return requestJson('PATCH', `/api/v1/events/${eventId}`, payload)
+  },
+
+  async publish(eventId) {
+    return requestJson('POST', `/api/v1/events/${eventId}/publish`, {})
+  },
+
+  async cancel(eventId) {
+    return requestJson('POST', `/api/v1/events/${eventId}/cancel`, {})
+  },
 }
 
 export const categoriesApi = {
   async list() {
     const { data } = await api.get('/api/v1/categories')
     return data
+  },
+}
+
+export const statsApi = {
+  async get() {
+    return getJson('/api/v1/me/stats')
   },
 }

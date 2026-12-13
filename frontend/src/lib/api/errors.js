@@ -5,7 +5,7 @@ export function getFieldErrors(error) {
   const fieldErrors = {}
   for (const item of error.errors) {
     const pointer = typeof item?.source?.pointer === 'string' ? item.source.pointer : ''
-    const field = pointer.replace('/attributes/', '').replace(/\//g, '.')
+    const field = pointer.replace('/data/attributes/', '').replace('/attributes/', '').replace(/\//g, '.')
     if (field && typeof item.detail === 'string' && !fieldErrors[field]) {
       fieldErrors[field] = item.detail
     }
