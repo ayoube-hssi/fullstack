@@ -50,7 +50,9 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Personal access tokens expire and can be revoked individually. The SPA
+    // uses stateful Sanctum cookies (governed by SESSION_LIFETIME), not tokens.
+    'expiration' => (int) env('SANCTUM_TOKEN_EXPIRATION', 1440),
 
     /*
     |--------------------------------------------------------------------------

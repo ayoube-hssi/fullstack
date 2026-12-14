@@ -154,7 +154,7 @@ export default function GestionEvenementsPage() {
                       </TableCell>
                       <TableCell className="min-w-44">
                         <div className="flex items-center gap-2">
-                          <Progress value={rate} className="w-24" />
+                          <Progress value={rate} className="w-24" label={`Taux de remplissage : ${rate} %`} />
                           <span className="text-xs text-muted-foreground">
                             {attributes.reserved_count}/{attributes.capacity} ({rate} %)
                           </span>

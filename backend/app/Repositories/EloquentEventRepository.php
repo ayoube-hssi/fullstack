@@ -70,7 +70,7 @@ class EloquentEventRepository implements EventRepositoryInterface
             // draft status explicitly yields an empty page instead of leaking
             // private events or silently swapping the filter.
             if ($filters->status === EventStatus::Draft) {
-                $query->whereRaw('1 = 0');
+                $query->whereKey(null);
             } else {
                 $query->where('status', ($filters->status ?? EventStatus::Published)->value);
             }

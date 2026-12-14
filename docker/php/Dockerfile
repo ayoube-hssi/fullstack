@@ -23,6 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       bcmath \
       pcntl \
       exif \
+    && printf "expose_php=Off\n" > /usr/local/etc/php/conf.d/zz-security.ini \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

@@ -199,7 +199,7 @@ export default function EventDetailPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-2">
                   <p className="text-sm text-muted-foreground">{a.category?.name ?? '—'}</p>
-                  <CardTitle className="text-2xl leading-tight sm:text-3xl">{a.title}</CardTitle>
+                  <CardTitle as="h1" className="text-2xl leading-tight sm:text-3xl">{a.title}</CardTitle>
                 </div>
                 <Badge variant={statusVariant[a.status] ?? 'secondary'}>{a.status_label}</Badge>
               </div>

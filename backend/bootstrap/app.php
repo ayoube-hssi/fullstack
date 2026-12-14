@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\EnsureTwoFactorIsConfirmed;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -9,10 +10,12 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -29,6 +32,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Apply the "api" rate limiter (60 req/min) to every /api/v1 route.
         $middleware->throttleApi('api');
+
+        // Security headers on every response (Phase 12).
+        $middleware->append(AddSecurityHeaders::class);
 
         // API guests must receive a 401 JSON response, never a redirect to /login.
         $middleware->redirectGuestsTo(null);
@@ -119,5 +125,64 @@ return Application::configure(basePath: dirname(__DIR__))
                 $status,
                 ['Content-Type' => 'application/vnd.api+json'],
             );
+        });
+
+        // Rate limiting must keep its 429 status and Retry-After header.
+        $exceptions->render(function (ThrottleRequestsException $e, Request $request) use ($jsonApiError): ?JsonResponse {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            $response = $jsonApiError('Trop de requêtes. Réessayez plus tard.', 429, 'Limite atteinte.');
+            $response->headers->set('Retry-After', (string) ($e->getHeaders()['Retry-After'] ?? 60));
+
+            return $response;
+        });
+
+        // Preserve deliberate HTTP aborts (403, 404, 409, ...) while keeping
+        // exception messages out of API responses.
+        $exceptions->render(function (HttpExceptionInterface $e, Request $request) use ($forbidden, $jsonApiError, $notFound): ?JsonResponse {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            $status = $e->getStatusCode();
+
+            if ($status === 403) {
+                return $forbidden($request);
+            }
+
+            if ($status === 404) {
+                return $notFound($request);
+            }
+
+            [$title, $detail] = match ($status) {
+                400 => ['Demande invalide.', 'La demande est invalide.'],
+                401 => ['Authentification requise.', 'Authentification requise.'],
+                405 => ['Méthode non autorisée.', 'La méthode utilisée pour cette ressource n\'est pas autorisée.'],
+                409 => ['Conflit métier.', 'La ressource est dans un état incompatible avec cette demande.'],
+                422 => ['Données invalides.', 'Les données envoyées sont invalides.'],
+                429 => ['Limite atteinte.', 'Trop de requêtes. Réessayez plus tard.'],
+                default => $status >= 500
+                    ? ['Erreur interne.', 'Une erreur est survenue. Réessayez plus tard.']
+                    : ['Erreur.', 'Une erreur est survenue.'],
+            };
+
+            $response = $jsonApiError($detail, $status, $title);
+
+            foreach ($e->getHeaders() as $name => $value) {
+                if (strtolower((string) $name) !== 'content-type') {
+                    $response->headers->set((string) $name, $value);
+                }
+            }
+
+            return $response;
+        });
+
+        // Never expose stack traces or exception messages on the API in production.
+        $exceptions->render(function (Throwable $e, Request $request) use ($jsonApiError): ?JsonResponse {
+            return $request->is('api/*')
+                ? $jsonApiError('Une erreur est survenue. Réessayez plus tard.', 500, 'Erreur interne.')
+                : null;
         });
     })->create();

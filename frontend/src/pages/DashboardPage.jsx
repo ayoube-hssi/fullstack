@@ -21,7 +21,7 @@ function StatCard({ title, value, description, icon, progress }) {
         <span className="rounded-md bg-muted p-2 text-muted-foreground">{createElement(icon, { className: 'size-5' })}</span>
       </CardHeader>
       <CardContent className="space-y-3">
-        {typeof progress === 'number' ? <Progress value={progress} /> : null}
+        {typeof progress === 'number' ? <Progress value={progress} label={`${title} : ${progress} %`} /> : null}
         <p className="text-sm text-muted-foreground">{description}</p>
       </CardContent>
     </Card>

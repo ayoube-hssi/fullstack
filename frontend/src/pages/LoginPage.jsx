@@ -59,7 +59,7 @@ export default function LoginPage() {
     <div className="mx-auto max-w-md py-8">
       <Card>
         <CardHeader>
-          <CardTitle>{textes.auth.connexionTitre}</CardTitle>
+          <CardTitle as="h1">{textes.auth.connexionTitre}</CardTitle>
           <CardDescription>{textes.auth.connexionDescription}</CardDescription>
         </CardHeader>
         <CardContent>

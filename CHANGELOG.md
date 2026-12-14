@@ -1,4 +1,28 @@
 # Changelog
+## [Phase 12 - Durcissement final et tests globaux] - 2026-12-14
+
+### Added
+- Middleware global `AddSecurityHeaders` et configuration `config/security.php` : `nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`, CSP avec origines `connect-src` dérivées de `FRONTEND_URL`/`APP_URL`, HSTS configurable, suppression de `X-Powered-By`.
+- `backend/tests/Feature/SecurityHeadersTest.php`, `backend/config/sanctum.php` (expiration PAT 1440 min), `backend/.env.production.example` et variables HSTS/Secure cookie dans `.env.example`.
+- `app/Logging/RedactSensitiveProcessor.php` + test unitaire : masquage des mots de passe, tokens, secrets, e-mails et téléphones dans les canaux de logs.
+- Gestion JSON:API générique des erreurs inattendues (500 sans stack trace) + `ApiErrorHandlingTest` ; gestion dédiée de `ThrottleRequestsException` (statut 429 et `Retry-After` préservés) et de `HttpExceptionInterface` (statuts HTTP délibérés 403/404/409… préservés sans exposer les messages).
+- Script reproductible `backend/scripts/load_registration.php` : 20 inscriptions concurrentes sur capacité 1 avec nettoyage automatique.
+- CI `.github/workflows/ci.yml` : `composer audit`, `php artisan test`, `npm audit`, lint/build et contrôle `composer install --no-dev`.
+- `docs/security.md` (checklist §4.3 complète, en-têtes, droits MySQL minimum, procédure de suppression des comptes de test) et `docs/phase12-commands.md`.
+
+### Changed
+- Mise à jour des dépendances : Laravel 13.46.0, Fortify 1.45.0, Sanctum 4.5.0, Spatie Permission 8.6.1, Larastan 3.16.0, Boost 2.11.1, PHPUnit 12.5.48 ; `composer audit` et `npm audit` sans vulnérabilité.
+- `docker/php/Dockerfile` : `expose_php=Off`.
+- Remplacement du dernier `whereRaw` par `whereKey(null)` dans `EloquentEventRepository`.
+- Accessibilité : `aria-label` sur les barres de progression, `CardTitle as="h1"` sur Connexion/Détail événement, libellés FR de remplissage.
+
+### Verification
+- `curl -I http://localhost:8000/api/v1/events` : en-têtes conformes, HSTS présent, pas de `X-Powered-By`.
+- Test de charge : `201:1`, `409:19`, `confirmed_registrations:1`, `reserved_count:1`, `pass:true` (nettoyage vérifié : 22 events / 41 users / 150 registrations / 0 token).
+- Restauration MySQL : dump restauré dans `events_restore_test`, `migrate --force` → `Nothing to migrate`, counts identiques (22/41/150/7), base scratch supprimée.
+- Lighthouse accessibility : 100 sur accueil, catalogue, connexion, détail événement, tableau de bord et mes événements (`FAILED_AUDITS none`).
+- Backend : `112 passed (537 assertions)` ; frontend `npm run lint` et `npm run build` PASS (hôte Node 26.13.1) ; Pint PASS sur les 11 fichiers PHP modifiés.
+
 ## [Phase 11 - Gestion des inscriptions et tableau de bord] - 2026-12-13
 
 ### Added
