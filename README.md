@@ -3,7 +3,19 @@
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
 **Stack :** Laravel 13 (API) · MySQL 8.4 · React 19 (JavaScript) + Vite · Tailwind CSS 4 / shadcn-style · Sanctum/Fortify.  
-**État :** Phase 13 — documentation, Dockerfiles de production, CI et guide de déploiement. Le détail des phases est dans [`ROADMAP.md`](ROADMAP.md).
+**État :** Phase 14 — recette et livraison (jeu de démo, script F1–F11, preuves). Le détail des phases est dans [`ROADMAP.md`](ROADMAP.md).
+
+## Comptes de démonstration (local)
+
+Jeu chargé par `docker compose exec php php artisan migrate:fresh --seed` (mot de passe : `password`, **à changer en production**) :
+
+| Rôle | E-mail |
+|---|---|
+| Admin | `admin@evenements.test` |
+| Organisateur | `organisateur1@evenements.test` |
+| Participant | `virginie.cousin@example.net` |
+
+Script de recette détaillé : [`docs/recette.md`](docs/recette.md).
 
 ## Prérequis
 
@@ -61,8 +73,21 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 - [`docs/security.md`](docs/security.md) — checklist sécurité et procédures
 - [`docs/deployment.md`](docs/deployment.md) — déploiement, variables de prod, rollback
 - [`docs/adr/`](docs/adr/) — décisions d'architecture (ADR-001 à ADR-009)
-- [`docs/phase0-commands.md`](docs/phase0-commands.md) à [`docs/phase13-commands.md`](docs/phase13-commands.md) — journaux de commandes
+- [`docs/recette.md`](docs/recette.md) — script de recette F1–F11 et livraison
+- [`docs/phase0-commands.md`](docs/phase0-commands.md) à [`docs/phase14-commands.md`](docs/phase14-commands.md) — journaux de commandes
 
 Documentation API générée (Scribe) en local : lancer le backend puis ouvrir `http://localhost:8000/docs` (aussi `/docs.openapi`, `/docs.postman`).
+
+
+
+## Limitations connues (V2)
+
+- Les captures d'écran de recette GUI doivent être prises manuellement lors de la démo (`docs/recette/captures/`).
+- La liste d'attente (`waitlisted`) n'est pas exposée comme flux utilisateur complet (modèle présent, parcours V2).
+- Aucun paiement/billetterie, pas de check-in QR, pas d'export PDF (hors périmètre MVP).
+- Les textes FR sont centralisés côté frontend mais pas gérés via i18n runtime.
+- Un déploiement distant réel nécessite une cible/credentials (non fournis ici) ; une validation prod-like locale Docker Compose a été exécutée.
+
+
 
 

@@ -1,5 +1,18 @@
 # Changelog
+## [Phase 14 - Recette et livraison] - 2026-12-15
 
+### Added
+- docs/recette.md : script de recette F1–F11 (préconditions, étapes, résultats attendus, statut/preuves), jeu de démonstration (comptes/rôles) et liste des captures à produire.
+- docs/phase14-commands.md : preuves d'exécution (état runtime, requêtes SQL comptes/rôles/statuts événements, smoke API, tests Feature/complets).
+- docs/recette/captures/.gitkeep : emplacement des captures GUI de recette.
+
+### Changed
+- README.md : passage en Phase 14, ajout des comptes de démonstration et de la section « Limitations connues ».
+
+### Verification
+- Smoke API : GET /up => 200, GET /api/v1/events => 200.
+- Jeu de démo vérifié en base : admin/organisateurs/participant seedés + événements couvrant draft/published/cancelled/completed.
+- Backend tests : 84 passed (475 assertions) (Feature) ; 112 passed (537 assertions) (suite complète).
 ## [Phase 13 - Documentation et déploiement] - 2026-12-15
 
 ### Added
@@ -218,3 +231,4 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - `README.md` minimal et journal des commandes dans `docs/phase0-commands.md`.
 
 - Smoke navigateur automatise Phase 9 (Playwright + Edge headless, SPA locale) : `/profil` non auth -> `/connexion` avec skeleton + message FR `connexionRequise` ; login admin -> `/profil` ; action protegee forcee 401 -> redirect `/connexion` + message FR `sessionExpiree` + UI auth nettoyee ; `/profil` garde apres 401/logout ; guard role (`/admin/acces`) : non-auth -> `/connexion`, participant refuse (redirige), admin autorise ; logout nettoie session/cache.
+
