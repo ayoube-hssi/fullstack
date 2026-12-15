@@ -1,0 +1,2272 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8000"
+        }
+    ],
+    "info": {
+        "name": "API Gestion des \u00e9v\u00e9nements",
+        "_postman_id": "c02b1c9d-7fa2-4fff-8b16-4ec7cffb36a1",
+        "description": "API REST JSON:API v1 pour la gestion des \u00e9v\u00e9nements et des inscriptions. Les routes publiques exposent le catalogue; les routes prot\u00e9g\u00e9es utilisent Sanctum (cookies SPA + CSRF ou jeton Bearer).",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "Attempt to authenticate a new session.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\",\"password\":\"|]|{+-\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Destroy an authenticated session.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Send a reset link to the given user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/forgot-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/forgot-password"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reset the user's password.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/reset-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/reset-password"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"token\":\"architecto\",\"password\":\"architecto\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create a new registered user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/register",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/register"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark the authenticated user's email address as verified.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/email\/verify\/:id\/:hash",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/email\/verify\/:id\/:hash",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "architecto",
+                                    "description": "The ID of the verify."
+                                },
+                                {
+                                    "id": "hash",
+                                    "key": "hash",
+                                    "value": "architecto",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                },
+                                {
+                                    "key": "set-cookie",
+                                    "value": "XSRF-TOKEN=eyJpdiI6ImhjZ0RjUHJvM1k0Ui9TamM5TkdyeWc9PSIsInZhbHVlIjoiMkF3cnAxblVYODI5dWlHbU91QVVCOUxQeFZSUUU3TUdJQWpSN3ZKVmFXb3hPeVF3LzRiSW5zdnRFSmZ4R3dHTXREL29pNDk2eHp5MUxYcHQ4Z1d0Wm5aRzJCaW1jMGlDZFV5OUFMYk4zNG9FME9aaHFqcmF0Nm5id2Nabms3ZHEiLCJtYWMiOiJhNzJmZDYwZDlhMTAzNTRlZGRlMWY3NTBhMjZjZDY1MTAwNmM0OWE4NzRjZGM3NjNjYmJmN2MxOWEwNmMyM2NjIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:47:59 GMT; Max-Age=7199; path=\/; samesite=lax; gestion-des-evenements-session=eyJpdiI6Im13b2JsUmpybGFIaEp4SWpZY05uMEE9PSIsInZhbHVlIjoiblg4Tng5cEJpdEVSU2NOMW5kZVFoTjJVTmdqRlhFOW9GR2dhV25DLys1d1B0Z2hUbHBaVVhYN1NEZEpCSUh2L2t1NFFpV0s1dmRZTUl3N1pNcUhaM1NHd29xT1ZuNExVVUV5dGRtSURPbUJEOHZRTXBueFB6ejkvditBaTRMUE4iLCJtYWMiOiIzNzQ2ZjE2NmY5NmY4MWYzNGUwNDRiMjkxYTJiNjNhZjU3Yjg5MzY4ZDliOGQzZjRkNTVmOTBkYjU4YzMzZjhlIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:47:59 GMT; Max-Age=7199; path=\/; httponly; samesite=lax"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Send a new email verification notification.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/email\/verification-notification",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/email\/verification-notification"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update the user's profile information.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/profile-information",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/profile-information"
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update the user's password.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/password"
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get the password confirmation status.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/confirmed-password-status",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/confirmed-password-status"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                },
+                                {
+                                    "key": "set-cookie",
+                                    "value": "XSRF-TOKEN=eyJpdiI6ImpHaElkbG5zMkcyYmVnbmFFUWpTRXc9PSIsInZhbHVlIjoiV2VTby9tSlg1eUF6WFBRbXhEdGxDT0tQY3ZEeXczekdhV2I3UkQvU3g5WHIyKzV4Njhob2pJbG9Vc3FIbktyR1hzMXJ4SDN1ZVpSWm5Ia2o4cUpFYlNPcWo4VllUcEtuM0hQby9hbWt4MjhwWEEyVmRRT1E0L3R5M2lxeVdNQVMiLCJtYWMiOiJlZjY3YjM0YzUwYzE2NTkxNmZmZjQxMDdlMjljM2JlZjIzZGI4M2IxNWNiZTg0N2ZhODdjYmU5Nzc0ZjZlODFkIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:00 GMT; Max-Age=7200; path=\/; samesite=lax; gestion-des-evenements-session=eyJpdiI6InJMTkNVb3NKcThUVVlobGpSbVJXNkE9PSIsInZhbHVlIjoiUnpUbkk5MFhSVVBrNjNIZ0t2OTlvVVhwUGdzaWQvdHgwZ1NuSHRaWnhiZDFTUCtSMHhCMHFrc1lBMVlxeGVYVVIzd0JoSjJBb3g3eTVsc1NlUmVCN1lPenhPUCs3UWJ1eTViOGxQTEhNNkprRUtjMUJNZTAvckFVWGZ4M2FYTTMiLCJtYWMiOiI4MTEwNzc3MWQ0MTQxMmNlNThjMGY1NDIwZTI1YTA5YzE5ZjMxMWQ3Y2NlN2U1NTgwZjFmMjU1NzU4MGVhOWUwIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:00 GMT; Max-Age=7200; path=\/; httponly; samesite=lax"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Confirm the user's password.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/confirm-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/confirm-password"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"password\":\"|]|{+-\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Attempt to authenticate a new session using the two factor authentication code.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/two-factor-challenge",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/two-factor-challenge"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"code\":\"architecto\",\"recovery_code\":\"architecto\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Enable two factor authentication for the user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/two-factor-authentication",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/two-factor-authentication"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Enable two factor authentication for the user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/confirmed-two-factor-authentication",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/confirmed-two-factor-authentication"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Disable two factor authentication for the user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/two-factor-authentication",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/two-factor-authentication"
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get the SVG element for the user's two factor authentication QR code.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/two-factor-qr-code",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/two-factor-qr-code"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                },
+                                {
+                                    "key": "set-cookie",
+                                    "value": "XSRF-TOKEN=eyJpdiI6IktuVkxicy9TNDZIcnAwQWhDVmxOTnc9PSIsInZhbHVlIjoiU2ZOT2dhQTVSYkc1WDdIdDMzUGNhVHNMbVdJOWo3cmJBbDdJTmpxUVBRT3RoQkVIR3lyc0lsNFVsMUROekVDYk5vbXh5NlQvSnZNT3BET1RDbEFuM3VMUzlWN2x3a0w0d2UrRE5qUjdEQTlSYkJQMzJKVWxQL0J2SkZQNjArc2QiLCJtYWMiOiJjYzUyMTFmNzhlOTQ1OWU2NWNjM2UzYTZmYzIyMzg5NTE3OTc3NWNmNTc2ODM3ZDBiNTc5OTRlOTY1ZTdhYWNkIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:01 GMT; Max-Age=7200; path=\/; samesite=lax; gestion-des-evenements-session=eyJpdiI6IkpQaUJFd24rRTl3OWxuVmNISU9WMFE9PSIsInZhbHVlIjoiaEFXakwzTkRVUzNKWm9ETi9TNjRwcXlUSjY1QzdqNmVpaTkyN25QRkRGUy9IMStxVmtUMnBacktSRWxySzNJTlNIcXJ1NWNUaGhEV3RSNWdKc21PMWFYbnhDYnloSHI3cjYrcE1raFVkQ1FSVEJWc04vN0FRSmMxblducUhhQWwiLCJtYWMiOiIwOTk0NTdiN2Y2MmY1MTJlZDlmYmYwNzJjNDJhYmU2MzZjNGJkMmE4MjI4MGVjZjhlOTQ0OTAzNWUxZjdhZjk0IiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:01 GMT; Max-Age=7200; path=\/; httponly; samesite=lax"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get the current user's two factor authentication setup \/ secret key.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/two-factor-secret-key",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/two-factor-secret-key"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                },
+                                {
+                                    "key": "set-cookie",
+                                    "value": "XSRF-TOKEN=eyJpdiI6IlAwY003VExaTVFUSktQeHJ4aGdqWWc9PSIsInZhbHVlIjoiOUtGQVdmVUdTa0FhcTBWV0NDbXZTZjh6UUtUUURqRlRPVEgyMlRCV3Q5OUtoWjlVaVRQeVdydEpkK2dsZ1Y5ZGliTEFwc1JtSWdOTDB3TUxFQzdsR2NUOE1sQXA4UUlCU2lBQ25oV2pjWVZwcDcyMHZTbWxzejg3a2dYRHBlU2ciLCJtYWMiOiI3NTBjOThjZDQ0YjRmNDIxMGZkNzVhN2I3OTBkODIwMjNlNThmYzViZWFmYjJhMjY3OTg5MTM5MWRjZWExOTc3IiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:01 GMT; Max-Age=7200; path=\/; samesite=lax; gestion-des-evenements-session=eyJpdiI6IkFpT1BqOXVNMUF3ck1ncUQ2Ty94SlE9PSIsInZhbHVlIjoienByZ3hiTHprVWpDS01NdWZ6RzZlYjRhanF5RWlsVzRIbDF2UitWSFQyY2FROU1VUjFrUmVQUGJLeTcxZzFQQ3paN3FzdXFoMmhCS3haNE1LdDIxaXk3VzBGK1N4K09FY3JTTC9JWm9WUWYyaVFVNm50My9jZ1hoaVpobTFXQ2ciLCJtYWMiOiJkOWUzYTI5MjQ5MDQ5MzExNjkxOTZlMzQ1M2U2ZGJkYzA1MzQxYjAzZWUzZmE4N2NjOGU0MjRiMWI3NTQ0YTlmIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:01 GMT; Max-Age=7200; path=\/; httponly; samesite=lax"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get the two factor authentication recovery codes for authenticated user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/two-factor-recovery-codes",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/two-factor-recovery-codes"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                },
+                                {
+                                    "key": "set-cookie",
+                                    "value": "XSRF-TOKEN=eyJpdiI6Im9sQWFVc1RYQ3BhZktjZXhoT1ovSGc9PSIsInZhbHVlIjoic1ZjcHo1cWlDS0s5MXh4eWxzRk5jcWpNNUhjaGI0Y0dUZGJocDJsWCtxaTJ0NUVTa0xMNzVuQ2NhVkxSY01FejNnU1NBY3d1dzhvR3krRS8vK2Fnc1JtU1NBb2dWU3A5aFoweHpLOVhlNkg4bUtXRXdEei9TUjRuNXVKc2w5eW8iLCJtYWMiOiIyZmVmODRkZTFiYjc2Mzg2MWYxYTM1Nzc3ZGMyM2Q5N2RjZTNlNTI4MzdjZTM0NGUzMzkzOGEyNzAxNTc3ZGJiIiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:01 GMT; Max-Age=7200; path=\/; samesite=lax; gestion-des-evenements-session=eyJpdiI6IlkyNTJ6dlcrbmVvdy9EOWk4bWlEZGc9PSIsInZhbHVlIjoiVDNxQ1NuSFJybkR2MXNoM001cVpramNZRCtlZFFUemNLRVpONGh2QmVpdkY0L0RFbnplZEJ2MGxtanBaRTBNa1IwdnJPOHdLR1Nqa0tmc3JINmRCMlZGV3krNUJGaFcza1J5UTA2NWQvMEJKS2RhZ1VyTkF1RmR1WnlmRmpCcmQiLCJtYWMiOiIxMDRiMzk0YjAwYjEzNjQ0NzMzMjYxOWU2M2RiOGUwMjEyZTM1ZmZhYjM1NDExMGY5ZWY0OWFkNGYxZTM4MGY1IiwidGFnIjoiIn0%3D; expires=Tue, 15 Dec 2026 19:48:01 GMT; Max-Age=7200; path=\/; httponly; samesite=lax"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Generate a fresh set of two factor authentication recovery codes.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user\/two-factor-recovery-codes",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user\/two-factor-recovery-codes"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a paginated and filtered list of events.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"data\":[{\"type\":\"events\",\"id\":\"31\",\"attributes\":{\"slug\":\"evenement-accessibilite-clavier\",\"title\":\"Evenement accessibilite clavier\",\"description\":\"Description test accessibilite\",\"starts_at\":\"2027-07-01T18:00:00+00:00\",\"ends_at\":\"2027-07-01T21:00:00+00:00\",\"registration_deadline\":\"2027-06-30T18:00:00+00:00\",\"location\":\"Paris\",\"capacity\":3,\"reserved_count\":0,\"remaining_places\":3,\"category_id\":1,\"organizer_id\":40,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-14T17:35:12+00:00\",\"updated_at\":\"2026-12-14T17:39:09+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"9\",\"attributes\":{\"slug\":\"nuit-de-la-lecture\",\"title\":\"Nuit de la lecture\",\"description\":\"Quam consequatur quibusdam vel qui qui doloremque enim. Deleniti sit culpa laudantium porro veniam assumenda. Provident exercitationem provident ullam vel iste nostrum pariatur. Sit aut dolorem maxime officia.\\n\\nDoloribus unde corrupti blanditiis illum. Minima repellat blanditiis illo reiciendis et sit. Consequatur repellendus in et labore. Voluptate deleniti repellat facere mollitia praesentium.\",\"starts_at\":\"2027-01-13T19:00:00+00:00\",\"ends_at\":\"2027-01-14T00:00:00+00:00\",\"registration_deadline\":\"2027-01-08T19:00:00+00:00\",\"location\":\"Biblioth\\u00e8que municipale, Lyon\",\"capacity\":50,\"reserved_count\":18,\"remaining_places\":32,\"category_id\":5,\"organizer_id\":4,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"7\",\"attributes\":{\"slug\":\"rencontre-startup-et-innovation\",\"title\":\"Rencontre startup et innovation\",\"description\":\"Et nostrum et cum quia quo et. Veniam et qui dolorem ea voluptas blanditiis.\\n\\nArchitecto voluptates explicabo facere modi est. Ipsa praesentium est explicabo impedit laboriosam. Blanditiis eum sit excepturi quia ipsa saepe.\",\"starts_at\":\"2027-01-08T19:00:00+00:00\",\"ends_at\":\"2027-01-09T01:00:00+00:00\",\"registration_deadline\":\"2027-01-03T19:00:00+00:00\",\"location\":\"Cit\\u00e9 de la gastronomie, Lyon\",\"capacity\":40,\"reserved_count\":12,\"remaining_places\":28,\"category_id\":3,\"organizer_id\":2,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"5\",\"attributes\":{\"slug\":\"festival-des-arts-urbains\",\"title\":\"Festival des arts urbains\",\"description\":\"Veniam architecto atque nisi consequatur amet ipsam deleniti atque. A aut sed nostrum quis.\\n\\nQui earum aut voluptas qui. Ut quia iusto consequatur quo iste officiis. Nobis et et occaecati qui distinctio omnis. Odit dolor voluptatem aut temporibus aut consequatur.\",\"starts_at\":\"2027-01-03T19:00:00+00:00\",\"ends_at\":\"2027-01-04T03:00:00+00:00\",\"registration_deadline\":\"2026-12-29T19:00:00+00:00\",\"location\":\"Friche artistique, Lyon\",\"capacity\":30,\"reserved_count\":8,\"remaining_places\":22,\"category_id\":5,\"organizer_id\":3,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"6\",\"attributes\":{\"slug\":\"course-solidaire-10-km\",\"title\":\"Course solidaire 10 km\",\"description\":\"Labore laborum cupiditate vel similique similique et exercitationem. Dolorem ratione quia placeat quo velit possimus. Distinctio neque culpa autem ut libero consequuntur sint doloremque.\\n\\nEum expedita quod vel suscipit. Esse animi sequi illum velit nesciunt voluptatum et. Saepe molestiae autem aut sunt cum aspernatur. Libero aut sit voluptas officiis minus.\",\"starts_at\":\"2026-12-29T19:00:00+00:00\",\"ends_at\":\"2026-12-29T23:00:00+00:00\",\"registration_deadline\":\"2026-12-24T19:00:00+00:00\",\"location\":\"Berges du Rh\\u00f4ne, Lyon\",\"capacity\":25,\"reserved_count\":10,\"remaining_places\":15,\"category_id\":2,\"organizer_id\":4,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"4\",\"attributes\":{\"slug\":\"conference-cybersecurite\",\"title\":\"Conf\\u00e9rence cybers\\u00e9curit\\u00e9\",\"description\":\"Voluptatibus nesciunt numquam quisquam sit. Iste voluptatibus nostrum et sint architecto. Voluptatem ut voluptatum reiciendis deleniti eos. Voluptas illo eos aut voluptas dignissimos quibusdam ut.\\n\\nProvident labore est aut quaerat. Voluptatem enim cupiditate magni accusamus et. Dignissimos aut et neque temporibus accusamus. Enim sit dignissimos voluptates.\",\"starts_at\":\"2026-12-25T19:00:00+00:00\",\"ends_at\":\"2026-12-25T23:00:00+00:00\",\"registration_deadline\":\"2026-12-20T19:00:00+00:00\",\"location\":\"Campus num\\u00e9rique, Lyon\",\"capacity\":12,\"reserved_count\":12,\"remaining_places\":0,\"category_id\":3,\"organizer_id\":2,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"8\",\"attributes\":{\"slug\":\"atelier-photographie-argentique\",\"title\":\"Atelier photographie argentique\",\"description\":\"Culpa non odio voluptatem veniam. Magni exercitationem nostrum dolorum repudiandae est amet. Doloremque et quidem nihil rerum earum explicabo.\\n\\nQuia praesentium eaque iure assumenda. Et quo sit est laboriosam. Laborum magnam tempora et repudiandae fugiat deserunt.\",\"starts_at\":\"2026-12-22T19:00:00+00:00\",\"ends_at\":\"2026-12-22T23:00:00+00:00\",\"registration_deadline\":\"2026-12-17T19:00:00+00:00\",\"location\":\"Studio Lumi\\u00e8re, Lyon\",\"capacity\":20,\"reserved_count\":7,\"remaining_places\":13,\"category_id\":4,\"organizer_id\":3,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-12T21:10:21+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"2\",\"attributes\":{\"slug\":\"tournoi-de-football-amateur\",\"title\":\"Tournoi de football amateur\",\"description\":\"Quasi perferendis doloribus praesentium voluptas. Qui maxime voluptas eum recusandae velit eum voluptate sed. Ut exercitationem natus et harum laudantium. Impedit ullam qui vel.\\n\\nAut qui asperiores inventore ipsum quam praesentium provident. Dolor fuga quidem aut sed eaque odit a. Ratione nobis adipisci molestiae aut eaque aut.\",\"starts_at\":\"2026-12-18T19:00:00+00:00\",\"ends_at\":\"2026-12-19T01:00:00+00:00\",\"registration_deadline\":\"2026-12-13T19:00:00+00:00\",\"location\":\"Stade municipal, Villeurbanne\",\"capacity\":10,\"reserved_count\":10,\"remaining_places\":0,\"category_id\":2,\"organizer_id\":3,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"10\",\"attributes\":{\"slug\":\"concert-acoustique-intimiste\",\"title\":\"Concert acoustique intimiste\",\"description\":\"Id sint rerum et sint quis. Ipsa officia autem sit quidem et. Id nesciunt quod voluptatem maxime sit.\\n\\nDebitis pariatur accusamus culpa nulla consectetur debitis. Provident expedita earum totam nostrum sint facere nulla. Suscipit et consequatur voluptas ipsa culpa aut cum ut.\",\"starts_at\":\"2026-12-16T19:00:00+00:00\",\"ends_at\":\"2026-12-16T22:00:00+00:00\",\"registration_deadline\":\"2026-12-11T19:00:00+00:00\",\"location\":\"Caf\\u00e9 de la Presse, Lyon\",\"capacity\":15,\"reserved_count\":8,\"remaining_places\":7,\"category_id\":1,\"organizer_id\":2,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"1\",\"attributes\":{\"slug\":\"concert-de-jazz-au-parc\",\"title\":\"Concert de jazz au parc\",\"description\":\"Rem officia soluta eos aperiam. Dicta nulla adipisci exercitationem fugit. Quia culpa numquam nulla dolores sunt nostrum commodi.\\n\\nEt nesciunt corporis facilis sapiente incidunt aut qui. Architecto ab hic voluptatem aut ex aliquid reiciendis. Voluptas praesentium est ut. Vitae laborum voluptatibus ab aliquam animi vitae.\",\"starts_at\":\"2026-12-14T19:00:00+00:00\",\"ends_at\":\"2026-12-14T22:00:00+00:00\",\"registration_deadline\":\"2026-12-09T19:00:00+00:00\",\"location\":\"Parc de la T\\u00eate d\\u2019Or, Lyon\",\"capacity\":5,\"reserved_count\":5,\"remaining_places\":0,\"category_id\":1,\"organizer_id\":2,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:19+00:00\",\"updated_at\":\"2026-12-04T20:29:19+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"3\",\"attributes\":{\"slug\":\"atelier-cuisine-durable\",\"title\":\"Atelier cuisine durable\",\"description\":\"Dolorum animi neque perferendis consequatur ipsa rerum aperiam. Beatae qui asperiores delectus. Eveniet est ut aut hic veritatis. Nemo fugiat recusandae maxime molestiae.\\n\\nIllum animi maiores distinctio reprehenderit. Non quis qui sint sit animi natus ratione rerum. Nihil temporibus omnis sunt repellat voluptatem deleniti.\",\"starts_at\":\"2026-12-11T19:00:00+00:00\",\"ends_at\":\"2026-12-11T22:00:00+00:00\",\"registration_deadline\":\"2026-12-06T19:00:00+00:00\",\"location\":\"Maison de l\\u2019\\u00e9cologie, Lyon\",\"capacity\":8,\"reserved_count\":8,\"remaining_places\":0,\"category_id\":4,\"organizer_id\":4,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-04T20:29:20+00:00\",\"updated_at\":\"2026-12-04T20:29:20+00:00\",\"deleted_at\":null},\"relationships\":{}},{\"type\":\"events\",\"id\":\"21\",\"attributes\":{\"slug\":\"et-qui-atque-3137\",\"title\":\"Smoke Test\",\"description\":\"Aspernatur est quos est quas. Quia quo vero dolores iste corporis ea ut. Beatae in itaque nisi dolore in nihil. Ratione dolores quia quam. Nisi minus facilis quidem voluptate voluptatem rerum reprehenderit.\\n\\nRem amet exercitationem molestiae voluptatibus itaque praesentium eum. Aut maxime nostrum necessitatibus.\\n\\nPlaceat aliquam aut autem quod excepturi numquam cum. Ducimus beatae sit sed harum cum. Et sed quo aut velit dolorum quam culpa. Ullam quam voluptas dolore enim.\",\"starts_at\":\"2026-12-08T19:32:11+00:00\",\"ends_at\":\"2026-12-08T20:32:11+00:00\",\"registration_deadline\":\"2026-12-07T21:32:11+00:00\",\"location\":\"Barbe-la-For\\u00eat, 19, chemin Menard\",\"capacity\":5,\"reserved_count\":1,\"remaining_places\":4,\"category_id\":6,\"organizer_id\":36,\"status\":\"published\",\"status_label\":\"Publi\\u00e9\",\"cover_path\":null,\"cover_url\":null,\"created_at\":\"2026-12-07T19:32:11+00:00\",\"updated_at\":\"2026-12-12T19:18:41+00:00\",\"deleted_at\":null},\"relationships\":{}}],\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/events?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/events?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"pagination\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Pr\\u00e9c\\u00e9dent\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/events?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Suivant &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/events\",\"per_page\":15,\"to\":12,\"total\":12}}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display a single event by its slug.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_slug",
+                            "variable": [
+                                {
+                                    "id": "event_slug",
+                                    "key": "event_slug",
+                                    "value": 1,
+                                    "description": "The slug of the event."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 404,
+                            "body": "{\"errors\":[{\"status\":\"404\",\"title\":\"Ressource introuvable.\",\"detail\":\"\\u00c9v\\u00e9nement introuvable.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET api\/v1\/categories",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/categories",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/categories"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"data\":[{\"type\":\"categories\",\"id\":\"7\",\"attributes\":{\"nom\":\"Alias Voluptatibus\",\"slug\":\"alias-voluptatibus-5338\",\"description\":\"Et aut nam molestiae perferendis perspiciatis eum id unde perferendis dolorem et voluptas ea enim et.\"}},{\"type\":\"categories\",\"id\":\"4\",\"attributes\":{\"nom\":\"Atelier\",\"slug\":\"atelier\",\"description\":\"Ateliers pratiques et formations.\"}},{\"type\":\"categories\",\"id\":\"3\",\"attributes\":{\"nom\":\"Conf\\u00e9rence\",\"slug\":\"conference\",\"description\":\"Rencontres, s\\u00e9minaires et conf\\u00e9rences.\"}},{\"type\":\"categories\",\"id\":\"5\",\"attributes\":{\"nom\":\"Culture\",\"slug\":\"culture\",\"description\":\"Expositions, lectures et spectacles.\"}},{\"type\":\"categories\",\"id\":\"6\",\"attributes\":{\"nom\":\"Ducimus Est\",\"slug\":\"ducimus-est-5709\",\"description\":\"Molestias molestiae voluptatibus id aut aut in dolorem perspiciatis atque cum ullam minima numquam.\"}},{\"type\":\"categories\",\"id\":\"1\",\"attributes\":{\"nom\":\"Musique\",\"slug\":\"musique\",\"description\":\"Concerts, festivals et \\u00e9v\\u00e9nements sonores.\"}},{\"type\":\"categories\",\"id\":\"2\",\"attributes\":{\"nom\":\"Sport\",\"slug\":\"sport\",\"description\":\"Comp\\u00e9titions, courses et activit\\u00e9s physiques.\"}}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Return the authenticated user with his roles and permissions.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the user's profile information.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me"
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update the user's password.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/password"
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Dashboard counters, always scoped to the authenticated user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/stats",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/stats"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List the events organized by the authenticated user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/events",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/events"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show one event for its organizer (drafts included).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/events\/:event_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/events\/:event_id",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created event for the authenticated organizer.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "title",
+                                    "value": "b",
+                                    "type": "text",
+                                    "description": "Le texte value ne doit pas d\u00e9passer 180 caract\u00e8res."
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Eius et animi quos velit et.",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "starts_at",
+                                    "value": "2053-01-08",
+                                    "type": "text",
+                                    "description": "Le champ value doit \u00eatre une date valide. Le champ value doit \u00eatre une date post\u00e9rieure au <code>now<\/code>."
+                                },
+                                {
+                                    "key": "ends_at",
+                                    "value": "2053-01-07",
+                                    "type": "text",
+                                    "description": "Le champ value doit \u00eatre une date valide. Le champ value doit \u00eatre une date post\u00e9rieure au <code>starts_at<\/code>."
+                                },
+                                {
+                                    "key": "registration_deadline",
+                                    "value": "2053-01-08",
+                                    "type": "text",
+                                    "description": "Le champ value doit \u00eatre une date valide. Le champ value doit \u00eatre une date ant\u00e9rieure ou \u00e9gale au <code>starts_at<\/code>. Le champ value doit \u00eatre une date post\u00e9rieure au <code>now<\/code>."
+                                },
+                                {
+                                    "key": "location",
+                                    "value": "n",
+                                    "type": "text",
+                                    "description": "Le texte value ne doit pas d\u00e9passer 255 caract\u00e8res."
+                                },
+                                {
+                                    "key": "capacity",
+                                    "value": "7",
+                                    "type": "text",
+                                    "description": "La valeur de value doit \u00eatre d\u2019au moins 1. La valeur de value ne doit pas d\u00e9passer 100000."
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "16",
+                                    "type": "text",
+                                    "description": "Must match an existing stored value."
+                                },
+                                {
+                                    "key": "cover",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update an event that is still a draft.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "title",
+                                    "value": "b",
+                                    "type": "text",
+                                    "description": "Le texte value ne doit pas d\u00e9passer 180 caract\u00e8res."
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Eius et animi quos velit et.",
+                                    "type": "text",
+                                    "description": ""
+                                },
+                                {
+                                    "key": "starts_at",
+                                    "value": "2026-12-15T17:48:06",
+                                    "type": "text",
+                                    "description": "Le champ value doit \u00eatre une date valide."
+                                },
+                                {
+                                    "key": "ends_at",
+                                    "value": "2026-12-15T17:48:06",
+                                    "type": "text",
+                                    "description": "Le champ value doit \u00eatre une date valide."
+                                },
+                                {
+                                    "key": "registration_deadline",
+                                    "value": "2026-12-15T17:48:06",
+                                    "type": "text",
+                                    "description": "Le champ value doit \u00eatre une date valide."
+                                },
+                                {
+                                    "key": "location",
+                                    "value": "v",
+                                    "type": "text",
+                                    "description": "Le texte value ne doit pas d\u00e9passer 255 caract\u00e8res."
+                                },
+                                {
+                                    "key": "capacity",
+                                    "value": "1",
+                                    "type": "text",
+                                    "description": "La valeur de value doit \u00eatre d\u2019au moins 1. La valeur de value ne doit pas d\u00e9passer 100000."
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "16",
+                                    "type": "text",
+                                    "description": "Must match an existing stored value."
+                                },
+                                {
+                                    "key": "cover",
+                                    "src": [],
+                                    "type": "file"
+                                },
+                                {
+                                    "key": "_method",
+                                    "value": "PATCH",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Soft delete an event.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Publish a draft event through the state machine.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id\/publish",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id\/publish",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Cancel an event through the state machine.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id\/cancel",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id\/cancel",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Register the authenticated user to a published event.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id\/registrations",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id\/registrations",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List registrations for an event (organizer owner\/admin).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id\/registrations",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id\/registrations",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export an event's registrations as a CSV stream.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/events\/:event_id\/registrations\/export",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/events\/:event_id\/registrations\/export",
+                            "variable": [
+                                {
+                                    "id": "event_id",
+                                    "key": "event_id",
+                                    "value": 1,
+                                    "description": "The ID of the event."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List the authenticated user's registrations.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/registrations",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/registrations"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cancel a registration.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/registrations\/:registration_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/registrations\/:registration_id",
+                            "variable": [
+                                {
+                                    "id": "registration_id",
+                                    "key": "registration_id",
+                                    "value": 1,
+                                    "description": "The ID of the registration."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"b\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "List the users with their roles (admin only).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/users",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/users"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/vnd.api+json"
+                                },
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "DENY"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "camera=(), microphone=(), geolocation=()"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' 'http:\/\/localhost:5173' 'http:\/\/localhost:8000'; form-action 'self'"
+                                },
+                                {
+                                    "key": "strict-transport-security",
+                                    "value": "max-age=31536000; includeSubDomains"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "http:\/\/localhost:5173"
+                                },
+                                {
+                                    "key": "access-control-allow-credentials",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "access-control-expose-headers",
+                                    "value": "Content-Disposition"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"errors\":[{\"status\":\"401\",\"title\":\"Authentification requise.\",\"detail\":\"Authentification requise.\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Change the role of a user (admin only).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/users\/:user_id\/role",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/users\/:user_id\/role",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 1,
+                                    "description": "The ID of the user."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"role\":\"admin\"}"
+                        },
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
+    }
+}

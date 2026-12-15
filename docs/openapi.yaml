@@ -1,0 +1,2074 @@
+openapi: 3.0.3
+info:
+  title: 'API Gestion des événements'
+  description: 'API REST JSON:API v1 pour la gestion des événements et des inscriptions. Les routes publiques exposent le catalogue; les routes protégées utilisent Sanctum (cookies SPA + CSRF ou jeton Bearer).'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+tags:
+  -
+    name: Endpoints
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Authentification Sanctum : cookie de session SPA (après <code>GET /sanctum/csrf-cookie</code> puis login Fortify) ou jeton personnel Bearer. Les routes marquées "requires authentication" exigent un utilisateur connecté ; certaines exigent aussi un e-mail vérifié, un rôle ou la 2FA (admin).'
+security:
+  -
+    default: []
+paths:
+  /api/v1/login:
+    post:
+      summary: 'Attempt to authenticate a new session.'
+      operationId: attemptToAuthenticateANewSession
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: ''
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+                remember:
+                  type: string
+                  description: ''
+                  example: null
+              required:
+                - email
+                - password
+      security: []
+  /api/v1/logout:
+    post:
+      summary: 'Destroy an authenticated session.'
+      operationId: destroyAnAuthenticatedSession
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/forgot-password:
+    post:
+      summary: 'Send a reset link to the given user.'
+      operationId: sendAResetLinkToTheGivenUser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Le champ value doit être une adresse e-mail valide.'
+                  example: gbailey@example.net
+              required:
+                - email
+      security: []
+  /api/v1/reset-password:
+    post:
+      summary: "Reset the user's password."
+      operationId: resetTheUsersPassword
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  description: ''
+                  example: architecto
+                password:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - token
+                - password
+      security: []
+  /api/v1/register:
+    post:
+      summary: 'Create a new registered user.'
+      operationId: createANewRegisteredUser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  '/api/v1/email/verify/{id}/{hash}':
+    get:
+      summary: "Mark the authenticated user's email address as verified."
+      operationId: markTheAuthenticatedUsersEmailAddressAsVerified
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the verify.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+      -
+        in: path
+        name: hash
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/email/verification-notification:
+    post:
+      summary: 'Send a new email verification notification.'
+      operationId: sendANewEmailVerificationNotification
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/profile-information:
+    put:
+      summary: "Update the user's profile information."
+      operationId: updateTheUsersProfileInformation
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/password:
+    put:
+      summary: "Update the user's password."
+      operationId: updateTheUsersPassword
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/confirmed-password-status:
+    get:
+      summary: 'Get the password confirmation status.'
+      operationId: getThePasswordConfirmationStatus
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/confirm-password:
+    post:
+      summary: "Confirm the user's password."
+      operationId: confirmTheUsersPassword
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+                  nullable: true
+      security: []
+  /api/v1/two-factor-challenge:
+    post:
+      summary: 'Attempt to authenticate a new session using the two factor authentication code.'
+      operationId: attemptToAuthenticateANewSessionUsingTheTwoFactorAuthenticationCode
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                recovery_code:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+      security: []
+  /api/v1/user/two-factor-authentication:
+    post:
+      summary: 'Enable two factor authentication for the user.'
+      operationId: enableTwoFactorAuthenticationForTheUser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+    delete:
+      summary: 'Disable two factor authentication for the user.'
+      operationId: disableTwoFactorAuthenticationForTheUser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/confirmed-two-factor-authentication:
+    post:
+      summary: 'Enable two factor authentication for the user.'
+      operationId: enableTwoFactorAuthenticationForTheUser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/two-factor-qr-code:
+    get:
+      summary: "Get the SVG element for the user's two factor authentication QR code."
+      operationId: getTheSVGElementForTheUsersTwoFactorAuthenticationQRCode
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/two-factor-secret-key:
+    get:
+      summary: "Get the current user's two factor authentication setup / secret key."
+      operationId: getTheCurrentUsersTwoFactorAuthenticationSetupSecretKey
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/user/two-factor-recovery-codes:
+    get:
+      summary: 'Get the two factor authentication recovery codes for authenticated user.'
+      operationId: getTheTwoFactorAuthenticationRecoveryCodesForAuthenticatedUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: 'Generate a fresh set of two factor authentication recovery codes.'
+      operationId: generateAFreshSetOfTwoFactorAuthenticationRecoveryCodes
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/events:
+    get:
+      summary: 'Display a paginated and filtered list of events.'
+      operationId: displayAPaginatedAndFilteredListOfEvents
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      type: events
+                      id: '31'
+                      attributes:
+                        slug: evenement-accessibilite-clavier
+                        title: 'Evenement accessibilite clavier'
+                        description: 'Description test accessibilite'
+                        starts_at: '2027-07-01T18:00:00+00:00'
+                        ends_at: '2027-07-01T21:00:00+00:00'
+                        registration_deadline: '2027-06-30T18:00:00+00:00'
+                        location: Paris
+                        capacity: 3
+                        reserved_count: 0
+                        remaining_places: 3
+                        category_id: 1
+                        organizer_id: 40
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-14T17:35:12+00:00'
+                        updated_at: '2026-12-14T17:39:09+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '9'
+                      attributes:
+                        slug: nuit-de-la-lecture
+                        title: 'Nuit de la lecture'
+                        description: "Quam consequatur quibusdam vel qui qui doloremque enim. Deleniti sit culpa laudantium porro veniam assumenda. Provident exercitationem provident ullam vel iste nostrum pariatur. Sit aut dolorem maxime officia.\n\nDoloribus unde corrupti blanditiis illum. Minima repellat blanditiis illo reiciendis et sit. Consequatur repellendus in et labore. Voluptate deleniti repellat facere mollitia praesentium."
+                        starts_at: '2027-01-13T19:00:00+00:00'
+                        ends_at: '2027-01-14T00:00:00+00:00'
+                        registration_deadline: '2027-01-08T19:00:00+00:00'
+                        location: 'Bibliothèque municipale, Lyon'
+                        capacity: 50
+                        reserved_count: 18
+                        remaining_places: 32
+                        category_id: 5
+                        organizer_id: 4
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '7'
+                      attributes:
+                        slug: rencontre-startup-et-innovation
+                        title: 'Rencontre startup et innovation'
+                        description: "Et nostrum et cum quia quo et. Veniam et qui dolorem ea voluptas blanditiis.\n\nArchitecto voluptates explicabo facere modi est. Ipsa praesentium est explicabo impedit laboriosam. Blanditiis eum sit excepturi quia ipsa saepe."
+                        starts_at: '2027-01-08T19:00:00+00:00'
+                        ends_at: '2027-01-09T01:00:00+00:00'
+                        registration_deadline: '2027-01-03T19:00:00+00:00'
+                        location: 'Cité de la gastronomie, Lyon'
+                        capacity: 40
+                        reserved_count: 12
+                        remaining_places: 28
+                        category_id: 3
+                        organizer_id: 2
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '5'
+                      attributes:
+                        slug: festival-des-arts-urbains
+                        title: 'Festival des arts urbains'
+                        description: "Veniam architecto atque nisi consequatur amet ipsam deleniti atque. A aut sed nostrum quis.\n\nQui earum aut voluptas qui. Ut quia iusto consequatur quo iste officiis. Nobis et et occaecati qui distinctio omnis. Odit dolor voluptatem aut temporibus aut consequatur."
+                        starts_at: '2027-01-03T19:00:00+00:00'
+                        ends_at: '2027-01-04T03:00:00+00:00'
+                        registration_deadline: '2026-12-29T19:00:00+00:00'
+                        location: 'Friche artistique, Lyon'
+                        capacity: 30
+                        reserved_count: 8
+                        remaining_places: 22
+                        category_id: 5
+                        organizer_id: 3
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '6'
+                      attributes:
+                        slug: course-solidaire-10-km
+                        title: 'Course solidaire 10 km'
+                        description: "Labore laborum cupiditate vel similique similique et exercitationem. Dolorem ratione quia placeat quo velit possimus. Distinctio neque culpa autem ut libero consequuntur sint doloremque.\n\nEum expedita quod vel suscipit. Esse animi sequi illum velit nesciunt voluptatum et. Saepe molestiae autem aut sunt cum aspernatur. Libero aut sit voluptas officiis minus."
+                        starts_at: '2026-12-29T19:00:00+00:00'
+                        ends_at: '2026-12-29T23:00:00+00:00'
+                        registration_deadline: '2026-12-24T19:00:00+00:00'
+                        location: 'Berges du Rhône, Lyon'
+                        capacity: 25
+                        reserved_count: 10
+                        remaining_places: 15
+                        category_id: 2
+                        organizer_id: 4
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '4'
+                      attributes:
+                        slug: conference-cybersecurite
+                        title: 'Conférence cybersécurité'
+                        description: "Voluptatibus nesciunt numquam quisquam sit. Iste voluptatibus nostrum et sint architecto. Voluptatem ut voluptatum reiciendis deleniti eos. Voluptas illo eos aut voluptas dignissimos quibusdam ut.\n\nProvident labore est aut quaerat. Voluptatem enim cupiditate magni accusamus et. Dignissimos aut et neque temporibus accusamus. Enim sit dignissimos voluptates."
+                        starts_at: '2026-12-25T19:00:00+00:00'
+                        ends_at: '2026-12-25T23:00:00+00:00'
+                        registration_deadline: '2026-12-20T19:00:00+00:00'
+                        location: 'Campus numérique, Lyon'
+                        capacity: 12
+                        reserved_count: 12
+                        remaining_places: 0
+                        category_id: 3
+                        organizer_id: 2
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '8'
+                      attributes:
+                        slug: atelier-photographie-argentique
+                        title: 'Atelier photographie argentique'
+                        description: "Culpa non odio voluptatem veniam. Magni exercitationem nostrum dolorum repudiandae est amet. Doloremque et quidem nihil rerum earum explicabo.\n\nQuia praesentium eaque iure assumenda. Et quo sit est laboriosam. Laborum magnam tempora et repudiandae fugiat deserunt."
+                        starts_at: '2026-12-22T19:00:00+00:00'
+                        ends_at: '2026-12-22T23:00:00+00:00'
+                        registration_deadline: '2026-12-17T19:00:00+00:00'
+                        location: 'Studio Lumière, Lyon'
+                        capacity: 20
+                        reserved_count: 7
+                        remaining_places: 13
+                        category_id: 4
+                        organizer_id: 3
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-12T21:10:21+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '2'
+                      attributes:
+                        slug: tournoi-de-football-amateur
+                        title: 'Tournoi de football amateur'
+                        description: "Quasi perferendis doloribus praesentium voluptas. Qui maxime voluptas eum recusandae velit eum voluptate sed. Ut exercitationem natus et harum laudantium. Impedit ullam qui vel.\n\nAut qui asperiores inventore ipsum quam praesentium provident. Dolor fuga quidem aut sed eaque odit a. Ratione nobis adipisci molestiae aut eaque aut."
+                        starts_at: '2026-12-18T19:00:00+00:00'
+                        ends_at: '2026-12-19T01:00:00+00:00'
+                        registration_deadline: '2026-12-13T19:00:00+00:00'
+                        location: 'Stade municipal, Villeurbanne'
+                        capacity: 10
+                        reserved_count: 10
+                        remaining_places: 0
+                        category_id: 2
+                        organizer_id: 3
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '10'
+                      attributes:
+                        slug: concert-acoustique-intimiste
+                        title: 'Concert acoustique intimiste'
+                        description: "Id sint rerum et sint quis. Ipsa officia autem sit quidem et. Id nesciunt quod voluptatem maxime sit.\n\nDebitis pariatur accusamus culpa nulla consectetur debitis. Provident expedita earum totam nostrum sint facere nulla. Suscipit et consequatur voluptas ipsa culpa aut cum ut."
+                        starts_at: '2026-12-16T19:00:00+00:00'
+                        ends_at: '2026-12-16T22:00:00+00:00'
+                        registration_deadline: '2026-12-11T19:00:00+00:00'
+                        location: 'Café de la Presse, Lyon'
+                        capacity: 15
+                        reserved_count: 8
+                        remaining_places: 7
+                        category_id: 1
+                        organizer_id: 2
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '1'
+                      attributes:
+                        slug: concert-de-jazz-au-parc
+                        title: 'Concert de jazz au parc'
+                        description: "Rem officia soluta eos aperiam. Dicta nulla adipisci exercitationem fugit. Quia culpa numquam nulla dolores sunt nostrum commodi.\n\nEt nesciunt corporis facilis sapiente incidunt aut qui. Architecto ab hic voluptatem aut ex aliquid reiciendis. Voluptas praesentium est ut. Vitae laborum voluptatibus ab aliquam animi vitae."
+                        starts_at: '2026-12-14T19:00:00+00:00'
+                        ends_at: '2026-12-14T22:00:00+00:00'
+                        registration_deadline: '2026-12-09T19:00:00+00:00'
+                        location: 'Parc de la Tête d’Or, Lyon'
+                        capacity: 5
+                        reserved_count: 5
+                        remaining_places: 0
+                        category_id: 1
+                        organizer_id: 2
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:19+00:00'
+                        updated_at: '2026-12-04T20:29:19+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '3'
+                      attributes:
+                        slug: atelier-cuisine-durable
+                        title: 'Atelier cuisine durable'
+                        description: "Dolorum animi neque perferendis consequatur ipsa rerum aperiam. Beatae qui asperiores delectus. Eveniet est ut aut hic veritatis. Nemo fugiat recusandae maxime molestiae.\n\nIllum animi maiores distinctio reprehenderit. Non quis qui sint sit animi natus ratione rerum. Nihil temporibus omnis sunt repellat voluptatem deleniti."
+                        starts_at: '2026-12-11T19:00:00+00:00'
+                        ends_at: '2026-12-11T22:00:00+00:00'
+                        registration_deadline: '2026-12-06T19:00:00+00:00'
+                        location: 'Maison de l’écologie, Lyon'
+                        capacity: 8
+                        reserved_count: 8
+                        remaining_places: 0
+                        category_id: 4
+                        organizer_id: 4
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-04T20:29:20+00:00'
+                        updated_at: '2026-12-04T20:29:20+00:00'
+                        deleted_at: null
+                      relationships: {}
+                    -
+                      type: events
+                      id: '21'
+                      attributes:
+                        slug: et-qui-atque-3137
+                        title: 'Smoke Test'
+                        description: "Aspernatur est quos est quas. Quia quo vero dolores iste corporis ea ut. Beatae in itaque nisi dolore in nihil. Ratione dolores quia quam. Nisi minus facilis quidem voluptate voluptatem rerum reprehenderit.\n\nRem amet exercitationem molestiae voluptatibus itaque praesentium eum. Aut maxime nostrum necessitatibus.\n\nPlaceat aliquam aut autem quod excepturi numquam cum. Ducimus beatae sit sed harum cum. Et sed quo aut velit dolorum quam culpa. Ullam quam voluptas dolore enim."
+                        starts_at: '2026-12-08T19:32:11+00:00'
+                        ends_at: '2026-12-08T20:32:11+00:00'
+                        registration_deadline: '2026-12-07T21:32:11+00:00'
+                        location: 'Barbe-la-Forêt, 19, chemin Menard'
+                        capacity: 5
+                        reserved_count: 1
+                        remaining_places: 4
+                        category_id: 6
+                        organizer_id: 36
+                        status: published
+                        status_label: Publié
+                        cover_path: null
+                        cover_url: null
+                        created_at: '2026-12-07T19:32:11+00:00'
+                        updated_at: '2026-12-12T19:18:41+00:00'
+                        deleted_at: null
+                      relationships: {}
+                  links:
+                    first: 'http://localhost:8000/api/v1/events?page=1'
+                    last: 'http://localhost:8000/api/v1/events?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    pagination:
+                      current_page: 1
+                      from: 1
+                      last_page: 1
+                      links:
+                        -
+                          url: null
+                          label: '&laquo; Précédent'
+                          page: null
+                          active: false
+                        -
+                          url: 'http://localhost:8000/api/v1/events?page=1'
+                          label: '1'
+                          page: 1
+                          active: true
+                        -
+                          url: null
+                          label: 'Suivant &raquo;'
+                          page: null
+                          active: false
+                      path: 'http://localhost:8000/api/v1/events'
+                      per_page: 15
+                      to: 12
+                      total: 12
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        type: events
+                        id: '31'
+                        attributes:
+                          slug: evenement-accessibilite-clavier
+                          title: 'Evenement accessibilite clavier'
+                          description: 'Description test accessibilite'
+                          starts_at: '2027-07-01T18:00:00+00:00'
+                          ends_at: '2027-07-01T21:00:00+00:00'
+                          registration_deadline: '2027-06-30T18:00:00+00:00'
+                          location: Paris
+                          capacity: 3
+                          reserved_count: 0
+                          remaining_places: 3
+                          category_id: 1
+                          organizer_id: 40
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-14T17:35:12+00:00'
+                          updated_at: '2026-12-14T17:39:09+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '9'
+                        attributes:
+                          slug: nuit-de-la-lecture
+                          title: 'Nuit de la lecture'
+                          description: "Quam consequatur quibusdam vel qui qui doloremque enim. Deleniti sit culpa laudantium porro veniam assumenda. Provident exercitationem provident ullam vel iste nostrum pariatur. Sit aut dolorem maxime officia.\n\nDoloribus unde corrupti blanditiis illum. Minima repellat blanditiis illo reiciendis et sit. Consequatur repellendus in et labore. Voluptate deleniti repellat facere mollitia praesentium."
+                          starts_at: '2027-01-13T19:00:00+00:00'
+                          ends_at: '2027-01-14T00:00:00+00:00'
+                          registration_deadline: '2027-01-08T19:00:00+00:00'
+                          location: 'Bibliothèque municipale, Lyon'
+                          capacity: 50
+                          reserved_count: 18
+                          remaining_places: 32
+                          category_id: 5
+                          organizer_id: 4
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '7'
+                        attributes:
+                          slug: rencontre-startup-et-innovation
+                          title: 'Rencontre startup et innovation'
+                          description: "Et nostrum et cum quia quo et. Veniam et qui dolorem ea voluptas blanditiis.\n\nArchitecto voluptates explicabo facere modi est. Ipsa praesentium est explicabo impedit laboriosam. Blanditiis eum sit excepturi quia ipsa saepe."
+                          starts_at: '2027-01-08T19:00:00+00:00'
+                          ends_at: '2027-01-09T01:00:00+00:00'
+                          registration_deadline: '2027-01-03T19:00:00+00:00'
+                          location: 'Cité de la gastronomie, Lyon'
+                          capacity: 40
+                          reserved_count: 12
+                          remaining_places: 28
+                          category_id: 3
+                          organizer_id: 2
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '5'
+                        attributes:
+                          slug: festival-des-arts-urbains
+                          title: 'Festival des arts urbains'
+                          description: "Veniam architecto atque nisi consequatur amet ipsam deleniti atque. A aut sed nostrum quis.\n\nQui earum aut voluptas qui. Ut quia iusto consequatur quo iste officiis. Nobis et et occaecati qui distinctio omnis. Odit dolor voluptatem aut temporibus aut consequatur."
+                          starts_at: '2027-01-03T19:00:00+00:00'
+                          ends_at: '2027-01-04T03:00:00+00:00'
+                          registration_deadline: '2026-12-29T19:00:00+00:00'
+                          location: 'Friche artistique, Lyon'
+                          capacity: 30
+                          reserved_count: 8
+                          remaining_places: 22
+                          category_id: 5
+                          organizer_id: 3
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '6'
+                        attributes:
+                          slug: course-solidaire-10-km
+                          title: 'Course solidaire 10 km'
+                          description: "Labore laborum cupiditate vel similique similique et exercitationem. Dolorem ratione quia placeat quo velit possimus. Distinctio neque culpa autem ut libero consequuntur sint doloremque.\n\nEum expedita quod vel suscipit. Esse animi sequi illum velit nesciunt voluptatum et. Saepe molestiae autem aut sunt cum aspernatur. Libero aut sit voluptas officiis minus."
+                          starts_at: '2026-12-29T19:00:00+00:00'
+                          ends_at: '2026-12-29T23:00:00+00:00'
+                          registration_deadline: '2026-12-24T19:00:00+00:00'
+                          location: 'Berges du Rhône, Lyon'
+                          capacity: 25
+                          reserved_count: 10
+                          remaining_places: 15
+                          category_id: 2
+                          organizer_id: 4
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '4'
+                        attributes:
+                          slug: conference-cybersecurite
+                          title: 'Conférence cybersécurité'
+                          description: "Voluptatibus nesciunt numquam quisquam sit. Iste voluptatibus nostrum et sint architecto. Voluptatem ut voluptatum reiciendis deleniti eos. Voluptas illo eos aut voluptas dignissimos quibusdam ut.\n\nProvident labore est aut quaerat. Voluptatem enim cupiditate magni accusamus et. Dignissimos aut et neque temporibus accusamus. Enim sit dignissimos voluptates."
+                          starts_at: '2026-12-25T19:00:00+00:00'
+                          ends_at: '2026-12-25T23:00:00+00:00'
+                          registration_deadline: '2026-12-20T19:00:00+00:00'
+                          location: 'Campus numérique, Lyon'
+                          capacity: 12
+                          reserved_count: 12
+                          remaining_places: 0
+                          category_id: 3
+                          organizer_id: 2
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '8'
+                        attributes:
+                          slug: atelier-photographie-argentique
+                          title: 'Atelier photographie argentique'
+                          description: "Culpa non odio voluptatem veniam. Magni exercitationem nostrum dolorum repudiandae est amet. Doloremque et quidem nihil rerum earum explicabo.\n\nQuia praesentium eaque iure assumenda. Et quo sit est laboriosam. Laborum magnam tempora et repudiandae fugiat deserunt."
+                          starts_at: '2026-12-22T19:00:00+00:00'
+                          ends_at: '2026-12-22T23:00:00+00:00'
+                          registration_deadline: '2026-12-17T19:00:00+00:00'
+                          location: 'Studio Lumière, Lyon'
+                          capacity: 20
+                          reserved_count: 7
+                          remaining_places: 13
+                          category_id: 4
+                          organizer_id: 3
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-12T21:10:21+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '2'
+                        attributes:
+                          slug: tournoi-de-football-amateur
+                          title: 'Tournoi de football amateur'
+                          description: "Quasi perferendis doloribus praesentium voluptas. Qui maxime voluptas eum recusandae velit eum voluptate sed. Ut exercitationem natus et harum laudantium. Impedit ullam qui vel.\n\nAut qui asperiores inventore ipsum quam praesentium provident. Dolor fuga quidem aut sed eaque odit a. Ratione nobis adipisci molestiae aut eaque aut."
+                          starts_at: '2026-12-18T19:00:00+00:00'
+                          ends_at: '2026-12-19T01:00:00+00:00'
+                          registration_deadline: '2026-12-13T19:00:00+00:00'
+                          location: 'Stade municipal, Villeurbanne'
+                          capacity: 10
+                          reserved_count: 10
+                          remaining_places: 0
+                          category_id: 2
+                          organizer_id: 3
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '10'
+                        attributes:
+                          slug: concert-acoustique-intimiste
+                          title: 'Concert acoustique intimiste'
+                          description: "Id sint rerum et sint quis. Ipsa officia autem sit quidem et. Id nesciunt quod voluptatem maxime sit.\n\nDebitis pariatur accusamus culpa nulla consectetur debitis. Provident expedita earum totam nostrum sint facere nulla. Suscipit et consequatur voluptas ipsa culpa aut cum ut."
+                          starts_at: '2026-12-16T19:00:00+00:00'
+                          ends_at: '2026-12-16T22:00:00+00:00'
+                          registration_deadline: '2026-12-11T19:00:00+00:00'
+                          location: 'Café de la Presse, Lyon'
+                          capacity: 15
+                          reserved_count: 8
+                          remaining_places: 7
+                          category_id: 1
+                          organizer_id: 2
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '1'
+                        attributes:
+                          slug: concert-de-jazz-au-parc
+                          title: 'Concert de jazz au parc'
+                          description: "Rem officia soluta eos aperiam. Dicta nulla adipisci exercitationem fugit. Quia culpa numquam nulla dolores sunt nostrum commodi.\n\nEt nesciunt corporis facilis sapiente incidunt aut qui. Architecto ab hic voluptatem aut ex aliquid reiciendis. Voluptas praesentium est ut. Vitae laborum voluptatibus ab aliquam animi vitae."
+                          starts_at: '2026-12-14T19:00:00+00:00'
+                          ends_at: '2026-12-14T22:00:00+00:00'
+                          registration_deadline: '2026-12-09T19:00:00+00:00'
+                          location: 'Parc de la Tête d’Or, Lyon'
+                          capacity: 5
+                          reserved_count: 5
+                          remaining_places: 0
+                          category_id: 1
+                          organizer_id: 2
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:19+00:00'
+                          updated_at: '2026-12-04T20:29:19+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '3'
+                        attributes:
+                          slug: atelier-cuisine-durable
+                          title: 'Atelier cuisine durable'
+                          description: "Dolorum animi neque perferendis consequatur ipsa rerum aperiam. Beatae qui asperiores delectus. Eveniet est ut aut hic veritatis. Nemo fugiat recusandae maxime molestiae.\n\nIllum animi maiores distinctio reprehenderit. Non quis qui sint sit animi natus ratione rerum. Nihil temporibus omnis sunt repellat voluptatem deleniti."
+                          starts_at: '2026-12-11T19:00:00+00:00'
+                          ends_at: '2026-12-11T22:00:00+00:00'
+                          registration_deadline: '2026-12-06T19:00:00+00:00'
+                          location: 'Maison de l’écologie, Lyon'
+                          capacity: 8
+                          reserved_count: 8
+                          remaining_places: 0
+                          category_id: 4
+                          organizer_id: 4
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-04T20:29:20+00:00'
+                          updated_at: '2026-12-04T20:29:20+00:00'
+                          deleted_at: null
+                        relationships: []
+                      -
+                        type: events
+                        id: '21'
+                        attributes:
+                          slug: et-qui-atque-3137
+                          title: 'Smoke Test'
+                          description: "Aspernatur est quos est quas. Quia quo vero dolores iste corporis ea ut. Beatae in itaque nisi dolore in nihil. Ratione dolores quia quam. Nisi minus facilis quidem voluptate voluptatem rerum reprehenderit.\n\nRem amet exercitationem molestiae voluptatibus itaque praesentium eum. Aut maxime nostrum necessitatibus.\n\nPlaceat aliquam aut autem quod excepturi numquam cum. Ducimus beatae sit sed harum cum. Et sed quo aut velit dolorum quam culpa. Ullam quam voluptas dolore enim."
+                          starts_at: '2026-12-08T19:32:11+00:00'
+                          ends_at: '2026-12-08T20:32:11+00:00'
+                          registration_deadline: '2026-12-07T21:32:11+00:00'
+                          location: 'Barbe-la-Forêt, 19, chemin Menard'
+                          capacity: 5
+                          reserved_count: 1
+                          remaining_places: 4
+                          category_id: 6
+                          organizer_id: 36
+                          status: published
+                          status_label: Publié
+                          cover_path: null
+                          cover_url: null
+                          created_at: '2026-12-07T19:32:11+00:00'
+                          updated_at: '2026-12-12T19:18:41+00:00'
+                          deleted_at: null
+                        relationships: []
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          example: events
+                        id:
+                          type: string
+                          example: '31'
+                        attributes:
+                          type: object
+                          properties:
+                            slug:
+                              type: string
+                              example: evenement-accessibilite-clavier
+                            title:
+                              type: string
+                              example: 'Evenement accessibilite clavier'
+                            description:
+                              type: string
+                              example: 'Description test accessibilite'
+                            starts_at:
+                              type: string
+                              example: '2027-07-01T18:00:00+00:00'
+                            ends_at:
+                              type: string
+                              example: '2027-07-01T21:00:00+00:00'
+                            registration_deadline:
+                              type: string
+                              example: '2027-06-30T18:00:00+00:00'
+                            location:
+                              type: string
+                              example: Paris
+                            capacity:
+                              type: integer
+                              example: 3
+                            reserved_count:
+                              type: integer
+                              example: 0
+                            remaining_places:
+                              type: integer
+                              example: 3
+                            category_id:
+                              type: integer
+                              example: 1
+                            organizer_id:
+                              type: integer
+                              example: 40
+                            status:
+                              type: string
+                              example: published
+                            status_label:
+                              type: string
+                              example: Publié
+                            cover_path:
+                              type: string
+                              example: null
+                              nullable: true
+                            cover_url:
+                              type: string
+                              example: null
+                              nullable: true
+                            created_at:
+                              type: string
+                              example: '2026-12-14T17:35:12+00:00'
+                            updated_at:
+                              type: string
+                              example: '2026-12-14T17:39:09+00:00'
+                            deleted_at:
+                              type: string
+                              example: null
+                              nullable: true
+                        relationships:
+                          type: object
+                          properties: {}
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/v1/events?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/v1/events?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      pagination:
+                        type: object
+                        properties:
+                          current_page:
+                            type: integer
+                            example: 1
+                          from:
+                            type: integer
+                            example: 1
+                          last_page:
+                            type: integer
+                            example: 1
+                          links:
+                            type: array
+                            example:
+                              -
+                                url: null
+                                label: '&laquo; Précédent'
+                                page: null
+                                active: false
+                              -
+                                url: 'http://localhost:8000/api/v1/events?page=1'
+                                label: '1'
+                                page: 1
+                                active: true
+                              -
+                                url: null
+                                label: 'Suivant &raquo;'
+                                page: null
+                                active: false
+                            items:
+                              type: object
+                              properties:
+                                url:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                                label:
+                                  type: string
+                                  example: '&laquo; Précédent'
+                                page:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                                active:
+                                  type: boolean
+                                  example: false
+                          path:
+                            type: string
+                            example: 'http://localhost:8000/api/v1/events'
+                          per_page:
+                            type: integer
+                            example: 15
+                          to:
+                            type: integer
+                            example: 12
+                          total:
+                            type: integer
+                            example: 12
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: 'Store a newly created event for the authenticated organizer.'
+      operationId: storeANewlyCreatedEventForTheAuthenticatedOrganizer
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Le texte value ne doit pas dépasser 180 caractères.'
+                  example: b
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                starts_at:
+                  type: string
+                  description: 'Le champ value doit être une date valide. Le champ value doit être une date postérieure au <code>now</code>.'
+                  example: '2053-01-08'
+                ends_at:
+                  type: string
+                  description: 'Le champ value doit être une date valide. Le champ value doit être une date postérieure au <code>starts_at</code>.'
+                  example: '2053-01-07'
+                registration_deadline:
+                  type: string
+                  description: 'Le champ value doit être une date valide. Le champ value doit être une date antérieure ou égale au <code>starts_at</code>. Le champ value doit être une date postérieure au <code>now</code>.'
+                  example: '2053-01-08'
+                location:
+                  type: string
+                  description: 'Le texte value ne doit pas dépasser 255 caractères.'
+                  example: 'n'
+                capacity:
+                  type: integer
+                  description: 'La valeur de value doit être d’au moins 1. La valeur de value ne doit pas dépasser 100000.'
+                  example: 7
+                category_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                cover:
+                  type: string
+                  format: binary
+                  description: 'Must be a file. La taille du fichier value ne doit pas dépasser 2048 kilo-octets.'
+                  nullable: true
+              required:
+                - title
+                - description
+                - starts_at
+                - ends_at
+                - registration_deadline
+                - location
+                - capacity
+      security: []
+  '/api/v1/events/{event_slug}':
+    get:
+      summary: 'Display a single event by its slug.'
+      operationId: displayASingleEventByItsSlug
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '404'
+                      title: 'Ressource introuvable.'
+                      detail: 'Événement introuvable.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '404'
+                        title: 'Ressource introuvable.'
+                        detail: 'Événement introuvable.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '404'
+                        title:
+                          type: string
+                          example: 'Ressource introuvable.'
+                        detail:
+                          type: string
+                          example: 'Événement introuvable.'
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_slug
+        description: 'The slug of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/categories:
+    get:
+      summary: ''
+      operationId: getApiV1Categories
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      type: categories
+                      id: '7'
+                      attributes:
+                        nom: 'Alias Voluptatibus'
+                        slug: alias-voluptatibus-5338
+                        description: 'Et aut nam molestiae perferendis perspiciatis eum id unde perferendis dolorem et voluptas ea enim et.'
+                    -
+                      type: categories
+                      id: '4'
+                      attributes:
+                        nom: Atelier
+                        slug: atelier
+                        description: 'Ateliers pratiques et formations.'
+                    -
+                      type: categories
+                      id: '3'
+                      attributes:
+                        nom: Conférence
+                        slug: conference
+                        description: 'Rencontres, séminaires et conférences.'
+                    -
+                      type: categories
+                      id: '5'
+                      attributes:
+                        nom: Culture
+                        slug: culture
+                        description: 'Expositions, lectures et spectacles.'
+                    -
+                      type: categories
+                      id: '6'
+                      attributes:
+                        nom: 'Ducimus Est'
+                        slug: ducimus-est-5709
+                        description: 'Molestias molestiae voluptatibus id aut aut in dolorem perspiciatis atque cum ullam minima numquam.'
+                    -
+                      type: categories
+                      id: '1'
+                      attributes:
+                        nom: Musique
+                        slug: musique
+                        description: 'Concerts, festivals et événements sonores.'
+                    -
+                      type: categories
+                      id: '2'
+                      attributes:
+                        nom: Sport
+                        slug: sport
+                        description: 'Compétitions, courses et activités physiques.'
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        type: categories
+                        id: '7'
+                        attributes:
+                          nom: 'Alias Voluptatibus'
+                          slug: alias-voluptatibus-5338
+                          description: 'Et aut nam molestiae perferendis perspiciatis eum id unde perferendis dolorem et voluptas ea enim et.'
+                      -
+                        type: categories
+                        id: '4'
+                        attributes:
+                          nom: Atelier
+                          slug: atelier
+                          description: 'Ateliers pratiques et formations.'
+                      -
+                        type: categories
+                        id: '3'
+                        attributes:
+                          nom: Conférence
+                          slug: conference
+                          description: 'Rencontres, séminaires et conférences.'
+                      -
+                        type: categories
+                        id: '5'
+                        attributes:
+                          nom: Culture
+                          slug: culture
+                          description: 'Expositions, lectures et spectacles.'
+                      -
+                        type: categories
+                        id: '6'
+                        attributes:
+                          nom: 'Ducimus Est'
+                          slug: ducimus-est-5709
+                          description: 'Molestias molestiae voluptatibus id aut aut in dolorem perspiciatis atque cum ullam minima numquam.'
+                      -
+                        type: categories
+                        id: '1'
+                        attributes:
+                          nom: Musique
+                          slug: musique
+                          description: 'Concerts, festivals et événements sonores.'
+                      -
+                        type: categories
+                        id: '2'
+                        attributes:
+                          nom: Sport
+                          slug: sport
+                          description: 'Compétitions, courses et activités physiques.'
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          example: categories
+                        id:
+                          type: string
+                          example: '7'
+                        attributes:
+                          type: object
+                          properties:
+                            nom:
+                              type: string
+                              example: 'Alias Voluptatibus'
+                            slug:
+                              type: string
+                              example: alias-voluptatibus-5338
+                            description:
+                              type: string
+                              example: 'Et aut nam molestiae perferendis perspiciatis eum id unde perferendis dolorem et voluptas ea enim et.'
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/me:
+    get:
+      summary: 'Return the authenticated user with his roles and permissions.'
+      operationId: returnTheAuthenticatedUserWithHisRolesAndPermissions
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+    patch:
+      summary: "Update the user's profile information."
+      operationId: updateTheUsersProfileInformation
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/me/password:
+    put:
+      summary: "Update the user's password."
+      operationId: updateTheUsersPassword
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/me/stats:
+    get:
+      summary: 'Dashboard counters, always scoped to the authenticated user.'
+      operationId: dashboardCountersAlwaysScopedToTheAuthenticatedUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/me/events:
+    get:
+      summary: 'List the events organized by the authenticated user.'
+      operationId: listTheEventsOrganizedByTheAuthenticatedUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  '/api/v1/me/events/{event_id}':
+    get:
+      summary: 'Show one event for its organizer (drafts included).'
+      operationId: showOneEventForItsOrganizerdraftsIncluded
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_id
+        description: 'The ID of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/events/{event_id}':
+    patch:
+      summary: 'Update an event that is still a draft.'
+      operationId: updateAnEventThatIsStillADraft
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Le texte value ne doit pas dépasser 180 caractères.'
+                  example: b
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                starts_at:
+                  type: string
+                  description: 'Le champ value doit être une date valide.'
+                  example: '2026-12-15T17:48:06'
+                ends_at:
+                  type: string
+                  description: 'Le champ value doit être une date valide.'
+                  example: '2026-12-15T17:48:06'
+                registration_deadline:
+                  type: string
+                  description: 'Le champ value doit être une date valide.'
+                  example: '2026-12-15T17:48:06'
+                location:
+                  type: string
+                  description: 'Le texte value ne doit pas dépasser 255 caractères.'
+                  example: v
+                capacity:
+                  type: integer
+                  description: 'La valeur de value doit être d’au moins 1. La valeur de value ne doit pas dépasser 100000.'
+                  example: 1
+                category_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                cover:
+                  type: string
+                  format: binary
+                  description: 'Must be a file. La taille du fichier value ne doit pas dépasser 2048 kilo-octets.'
+                  nullable: true
+      security: []
+    delete:
+      summary: 'Soft delete an event.'
+      operationId: softDeleteAnEvent
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_id
+        description: 'The ID of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/events/{event_id}/publish':
+    post:
+      summary: 'Publish a draft event through the state machine.'
+      operationId: publishADraftEventThroughTheStateMachine
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_id
+        description: 'The ID of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/events/{event_id}/cancel':
+    post:
+      summary: 'Cancel an event through the state machine.'
+      operationId: cancelAnEventThroughTheStateMachine
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_id
+        description: 'The ID of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/events/{event_id}/registrations':
+    post:
+      summary: 'Register the authenticated user to a published event.'
+      operationId: registerTheAuthenticatedUserToAPublishedEvent
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+    get:
+      summary: 'List registrations for an event (organizer owner/admin).'
+      operationId: listRegistrationsForAnEventorganizerOwneradmin
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_id
+        description: 'The ID of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/events/{event_id}/registrations/export':
+    get:
+      summary: "Export an event's registrations as a CSV stream."
+      operationId: exportAnEventsRegistrationsAsACSVStream
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: event_id
+        description: 'The ID of the event.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/me/registrations:
+    get:
+      summary: "List the authenticated user's registrations."
+      operationId: listTheAuthenticatedUsersRegistrations
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  '/api/v1/registrations/{registration_id}':
+    delete:
+      summary: 'Cancel a registration.'
+      operationId: cancelARegistration
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Le texte value ne doit pas dépasser 255 caractères.'
+                  example: b
+                  nullable: true
+      security: []
+    parameters:
+      -
+        in: path
+        name: registration_id
+        description: 'The ID of the registration.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/admin/users:
+    get:
+      summary: 'List the users with their roles (admin only).'
+      operationId: listTheUsersWithTheirRolesadminOnly
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: '401'
+                      title: 'Authentification requise.'
+                      detail: 'Authentification requise.'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: '401'
+                        title: 'Authentification requise.'
+                        detail: 'Authentification requise.'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          example: '401'
+                        title:
+                          type: string
+                          example: 'Authentification requise.'
+                        detail:
+                          type: string
+                          example: 'Authentification requise.'
+      tags:
+        - Endpoints
+      security: []
+  '/api/v1/admin/users/{user_id}/role':
+    patch:
+      summary: 'Change the role of a user (admin only).'
+      operationId: changeTheRoleOfAUseradminOnly
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  description: ''
+                  example: admin
+                  enum:
+                    - admin
+                    - organisateur
+                    - participant
+              required:
+                - role
+      security: []
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer

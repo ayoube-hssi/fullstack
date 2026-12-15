@@ -6,7 +6,11 @@
 **Langue :** messages d'erreur et libellés en français  
 
 > Ce document décrit les endpoints réellement exposés par le backend Laravel.
-> Il est la référence de la Phase 5 du `ROADMAP.md` (§7.3 et §7.4).
+> La référence route-par-route générée automatiquement est disponible via Scribe :
+> - UI locale : `http://localhost:8000/docs`
+> - OpenAPI : [`docs/openapi.yaml`](openapi.yaml)
+> - Postman : [`docs/postman-collection.json`](postman-collection.json)
+> Régénération : `docker compose exec php php artisan scribe:generate`
 
 ---
 
@@ -387,3 +391,4 @@ Accès : **administrateur avec second facteur confirmé**.
 - **Sérialisation centralisée** : `EventResource` produit les attributs, relations, `included` et le fieldset sparse ; `EventCollection` ajoute `meta.pagination` et déduplique les documents inclus.
 - **Erreurs françaises** : les messages de validation proviennent de `lang/fr/validation.php` ; le rendu JSON est centralisé dans `bootstrap/app.php` (401, 403, 404, 409, 422).
 - **Couvertures privées** : disque `private` (`storage/app/private`, URL `/storage/private`), accès uniquement par URL signée de 30 minutes.
+

@@ -20,21 +20,11 @@ final class RedactSensitiveProcessor
     public function __invoke(Logger $logger): void
     {
         $logger->pushProcessor(function (LogRecord $record): LogRecord {
-            $changes = [];
-
-            if (is_string($record->message)) {
-                $changes['message'] = $this->redactString($record->message);
-            }
-
-            if (is_array($record->context)) {
-                $changes['context'] = $this->redactArray($record->context);
-            }
-
-            if (is_array($record->extra)) {
-                $changes['extra'] = $this->redactArray($record->extra);
-            }
-
-            return $changes === [] ? $record : $record->with(...$changes);
+            return $record->with(
+                message: $this->redactString($record->message),
+                context: $this->redactArray($record->context),
+                extra: $this->redactArray($record->extra),
+            );
         });
     }
 

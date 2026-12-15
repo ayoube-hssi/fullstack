@@ -4,7 +4,7 @@ API REST versionnée `api/v1` pour la gestion des événements et des inscriptio
 
 ## État
 
-Phase 2 terminée : schéma relationnel complet (`users` étendue, `categories`, `events`, `registrations`), clés étrangères, index, jeu de données de démonstration et tests de schéma. La Phase 1 reste acquise (Sanctum, routes `api/v1`, erreurs JSON:API, locale française).
+Backend fonctionnel jusqu'à la Phase 13 : API `api/v1` (événements, inscriptions, auth Fortify/Sanctum, rôles Spatie), notifications, durcissement sécurité et documentation/déploiement. Voir `../CHANGELOG.md` et `../ROADMAP.md`.
 
 ## Versions
 
@@ -95,14 +95,26 @@ Compte admin : `admin@evenements.test` / `password`. Les rôles seront attribué
 - `app/Http/Controllers/Api/V1/Controller.php` : contrôleur de base avec `jsonApiError()`.
 - `tests/Feature/Api/V1/ApiBootstrapTest.php` : healthcheck `200` et route protégée `401` JSON sans en-tête `Accept`.
 
-## Tests
+## Qualité / tests
 
 ```bash
 docker compose exec php php artisan test
+docker compose exec php ./vendor/bin/pint --test
+docker compose exec php ./vendor/bin/phpstan analyse --memory-limit=512M
 ```
 
-Résultat attendu en Phase 2 : `8 passed (82 assertions)`, dont :
-
-- `tests/Feature/Database/SchemaAndSeedTest.php` : couverture des statuts, cohérence de `reserved_count`, unicité d'inscription et clé étrangère organisateur.
-
 Les tests utilisent SQLite en mémoire (`tests/TestCase.php` force `DB_CONNECTION=sqlite` avant le démarrage de l'application) : `php artisan test` ne modifie jamais la base MySQL de développement.
+
+## Documentation API
+
+- Référence fonctionnelle : `../docs/api.md`
+- Export OpenAPI (Scribe) : `../docs/openapi.yaml`
+- Collection Postman (Scribe) : `../docs/postman-collection.json`
+- UI Scribe locale : `http://localhost:8000/docs` (après `php artisan scribe:generate`)
+
+## Production
+
+- Modèle d'env : `.env.production.example`
+- Dockerfiles prod : `../docker/php/Dockerfile.prod`, `../docker/nginx/Dockerfile`
+- Guide : `../docs/deployment.md`
+

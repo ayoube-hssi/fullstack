@@ -1,0 +1,93 @@
+# Production-like stack (Phase 13).
+# Usage:
+#   cp .env.example .env   # then set production values / secrets
+#   docker compose -f docker-compose.prod.yml up -d --build
+#   docker compose -f docker-compose.prod.yml exec php php artisan migrate --force
+#   docker compose -f docker-compose.prod.yml exec php php artisan config:cache
+#
+# The API is served by Nginx -> PHP-FPM. The SPA is served by the frontend container.
+# For a same-origin deployment, put a reverse proxy in front (see docs/deployment.md).
+
+name: fullstack-events-prod
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.5.13}
+    container_name: events-php-prod
+    working_dir: /var/www
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_HOST: mysql
+      DB_PORT: 3306
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - storage-data:/var/www/storage
+      - bootstrap-cache:/var/www/bootstrap/cache
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: events-nginx-prod
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - php
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+        VITE_APP_NAME: ${VITE_APP_NAME:-Gestion des événements}
+    container_name: events-frontend-prod
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:${MYSQL_VERSION:-8.4}
+    container_name: events-mysql-prod
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD requis}
+      MYSQL_DATABASE: ${DB_DATABASE:-events}
+      MYSQL_USER: ${DB_USERNAME:-events}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requis}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: events-redis-prod
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  redis-data:
+  storage-data:
+  bootstrap-cache:

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AdminUserController;
+use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\MeEventController;
@@ -17,7 +18,7 @@ use Laravel\Fortify\Http\Controllers\ProfileInformationController;
 */
 Route::get('/events', [EventController::class, 'index']);
 Route::get('/events/{event:slug}', [EventController::class, 'show']);
-Route::get('/categories', [\App\Http\Controllers\Api\V1\CategoryController::class, 'index']);
+Route::get('/categories', [CategoryController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------

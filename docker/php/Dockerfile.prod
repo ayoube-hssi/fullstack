@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1
+
+# --- deps: install Composer dependencies (no dev) ---
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY backend/composer.json backend/composer.lock ./
+RUN composer install \
+    --no-dev \
+    --prefer-dist \
+    --no-interaction \
+    --no-progress \
+    --no-scripts \
+    --optimize-autoloader
+
+# --- runtime: PHP-FPM serving the Laravel application ---
+FROM php:8.5.13-fpm AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libzip-dev \
+      libpng-dev \
+      libjpeg62-turbo-dev \
+      libfreetype6-dev \
+      libicu-dev \
+      default-mysql-client \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" \
+      pdo_mysql \
+      gd \
+      zip \
+      intl \
+      bcmath \
+      pcntl \
+      exif \
+    && docker-php-ext-enable opcache || true \
+    && printf "expose_php=Off\n" > /usr/local/etc/php/conf.d/zz-production.ini \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /var/www
+
+COPY --chown=www-data:www-data backend/ ./
+COPY --from=vendor --chown=www-data:www-data /app/vendor ./vendor
+
+RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+USER www-data
+EXPOSE 9000
+CMD ["php-fpm"]

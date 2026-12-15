@@ -2,8 +2,8 @@
 
 Plateforme de création d'événements, de gestion des places disponibles et de suivi des inscriptions.
 
-**Stack cible :** Laravel 13 (API) · MySQL 8.4 · React 19 + TypeScript + Vite · shadcn/ui · Tailwind CSS 4.  
-**État :** Phase 6 — inscriptions (transaction + verrouillage anti-surréservation), export CSV et réconciliation de capacité. Les phases suivantes sont décrites dans [`ROADMAP.md`](ROADMAP.md).
+**Stack :** Laravel 13 (API) · MySQL 8.4 · React 19 (JavaScript) + Vite · Tailwind CSS 4 / shadcn-style · Sanctum/Fortify.  
+**État :** Phase 13 — documentation, Dockerfiles de production, CI et guide de déploiement. Le détail des phases est dans [`ROADMAP.md`](ROADMAP.md).
 
 ## Prérequis
 
@@ -35,33 +35,34 @@ Si `backend/.env` n'existe pas : `cp backend/.env.example backend/.env` puis `do
 
 | Commande | Description |
 |---|---|
-| `docker compose up -d` | Démarre PHP 8.5.13, Node 26.13.1, MySQL 8.4, Redis et Mailpit en arrière-plan |
+| `docker compose up -d` | Démarre PHP 8.5.13, Node 26.13.1, MySQL 8.4, Redis et Mailpit |
 | `docker compose down` | Arrête les conteneurs (les données MySQL sont conservées) |
 | `docker compose logs -f` | Suit les journaux de tous les services |
-| `docker compose exec php php -v` | Affiche la version de PHP dans le conteneur |
-| `docker compose exec php composer -V` | Affiche la version de Composer dans le conteneur |
-| `docker compose exec node node -v` | Affiche la version de Node dans le conteneur frontend |
-| `docker compose exec mysql mysql --version` | Vérifie la version du serveur MySQL 8.4 |
-| `docker compose exec php php artisan route:list` | Liste les routes, y compris le préfixe `api/v1` |
+| `docker compose exec php php artisan serve --host=0.0.0.0 --port=8000` | Lance l'API Laravel |
+| `docker compose exec node npm run dev` | Lance le frontend Vite |
 | `docker compose exec php php artisan migrate:fresh --seed` | Recrée le schéma et charge le jeu de démonstration |
-| `docker compose exec php php artisan migrate:status` | Affiche l'état des migrations |
 | `docker compose exec php php artisan test` | Lance les tests backend |
 | `docker compose exec php ./vendor/bin/pint --test` | Vérifie le formatage PHP |
-| `php -v` · `composer -V` · `node -v` · `git --version` | Vérifie les versions installées sur l'hôte |
-| `git check-ignore -v .env backend/.env` | Confirme que les fichiers `.env` ne sont pas suivis par Git |
+| `docker compose exec php ./vendor/bin/phpstan analyse --memory-limit=512M` | Analyse statique (Larastan) |
+| `docker compose exec node npm run lint` | Lint frontend |
+| `docker compose exec node npm run build` | Build frontend |
+| `docker compose exec php php artisan scribe:generate` | Régénère la doc OpenAPI/Scribe |
 
 ## Documentation
 
 - [`ROADMAP.md`](ROADMAP.md) — feuille de route complète
 - [`backend/README.md`](backend/README.md) — installation et commandes de l'API Laravel
+- [`frontend/README.md`](frontend/README.md) — installation et commandes du frontend
+- [`docs/architecture.md`](docs/architecture.md) — architecture monorepo / couches / flux
 - [`docs/database.md`](docs/database.md) — MCD, tables, index, contraintes et règles de concurrence
-- [`docs/api.md`](docs/api.md) — contrat API v1 (conventions JSON:API, événements, administration)
-- [`docs/phase0-commands.md`](docs/phase0-commands.md) — journal des commandes exécutées en Phase 0
-- [`docs/phase1-commands.md`](docs/phase1-commands.md) — journal des commandes exécutées en Phase 1
-- [`docs/phase2-commands.md`](docs/phase2-commands.md) — journal des commandes exécutées en Phase 2
-- [`docs/phase3-commands.md`](docs/phase3-commands.md) — journal des commandes exécutées en Phase 3
-- [`docs/phase4-commands.md`](docs/phase4-commands.md) — journal des commandes exécutées en Phase 4
-- [docs/phase5-commands.md](docs/phase5-commands.md) — journal des commandes exécutées en Phase 5
-- [docs/phase6-commands.md](docs/phase6-commands.md) — journal des commandes exécutées en Phase 6
-- `docs/architecture.md`, `docs/security.md`, `docs/deployment.md` — à rédiger dans les phases suivantes
+- [`docs/api.md`](docs/api.md) — contrat API v1 (référence fonctionnelle)
+- [`docs/openapi.yaml`](docs/openapi.yaml) — export OpenAPI généré par Scribe
+- [`docs/postman-collection.json`](docs/postman-collection.json) — collection Postman générée par Scribe
+- [`docs/security.md`](docs/security.md) — checklist sécurité et procédures
+- [`docs/deployment.md`](docs/deployment.md) — déploiement, variables de prod, rollback
+- [`docs/adr/`](docs/adr/) — décisions d'architecture (ADR-001 à ADR-009)
+- [`docs/phase0-commands.md`](docs/phase0-commands.md) à [`docs/phase13-commands.md`](docs/phase13-commands.md) — journaux de commandes
+
+Documentation API générée (Scribe) en local : lancer le backend puis ouvrir `http://localhost:8000/docs` (aussi `/docs.openapi`, `/docs.postman`).
+
 

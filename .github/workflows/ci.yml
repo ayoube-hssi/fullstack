@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   backend:
-    name: Backend — audits et tests
+    name: Backend — qualité, audit et tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,11 +30,17 @@ jobs:
       - name: Audit Composer
         run: composer audit
 
+      - name: Pint (formatage)
+        run: ./vendor/bin/pint --test
+
+      - name: Larastan (analyse statique)
+        run: ./vendor/bin/phpstan analyse --memory-limit=512M
+
       - name: Tests Laravel
         run: php artisan test
 
   frontend:
-    name: Frontend — audit, lint et build
+    name: Frontend — audit, lint, tests et build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -57,6 +63,9 @@ jobs:
 
       - name: ESLint
         run: npm run lint
+
+      - name: Tests frontend (si présents)
+        run: npm run test --if-present
 
       - name: Build Vite
         run: npm run build
